@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>柯熔基 Ke Rongji — AI for Science · 药物发现 · 多智能体系统</title>
+<meta name="description" content="柯熔基的个人学术主页：华北电力大学人工智能博士生，研究方向为 AI for Science、药物虚拟筛选、多智能体系统与生成模型。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── Design Tokens ─────────────────────────────── */
+:root {
+  --paper: #FAFAF7;
+  --paper-raised: #FFFFFF;
+  --ink: #1A2332;
+  --ink-2: #5A6472;
+  --ink-3: #8A93A1;
+  --accent: #2E74B5;
+  --accent-deep: #215A8C;
+  --accent-soft: rgba(46, 116, 181, 0.08);
+  --hairline: #E3E0D8;
+  --hairline-dark: #D4D0C6;
+  --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --maxw: 880px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.75;
+  text-wrap: pretty;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--accent); color: #fff; }
+
+/* ── Nav ───────────────────────────────────────── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250, 250, 247, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--hairline);
+}
+.nav-inner {
+  max-width: var(--maxw); margin: 0 auto; padding: 0 24px;
+  height: 56px; display: flex; align-items: center; justify-content: space-between;
+}
+.nav-name { font-family: var(--serif); font-weight: 700; font-size: 17px; letter-spacing: 0.02em; }
+.nav-links { display: flex; gap: 4px; align-items: center; }
+.nav-links a {
+  font-size: 13.5px; color: var(--ink-2); text-decoration: none;
+  padding: 6px 12px; border-radius: 6px;
+  transition: color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.nav-links a:hover { color: var(--ink); background: var(--accent-soft); }
+.nav-links a.active { color: var(--accent); font-weight: 500; }
+.nav-cta {
+  font-size: 13.5px; font-weight: 500; color: #fff !important;
+  background: var(--ink); padding: 7px 16px !important; border-radius: 6px;
+  transition: background 0.2s var(--ease) !important;
+}
+.nav-cta:hover { background: var(--accent) !important; }
+@media (max-width: 720px) { .nav-links a:not(.nav-cta) { display: none; } }
+
+/* ── Layout ────────────────────────────────────── */
+main { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+section { padding: 72px 0 8px; }
+.sec-head {
+  display: flex; align-items: baseline; gap: 16px;
+  margin-bottom: 36px;
+}
+.sec-index {
+  font-family: var(--mono); font-size: 12px; font-weight: 500;
+  color: var(--accent); letter-spacing: 0.08em;
+}
+.sec-title { font-family: var(--serif); font-size: 28px; font-weight: 700; letter-spacing: 0.01em; }
+.sec-rule { flex: 1; height: 1px; background: var(--hairline); transform: translateY(-6px); }
+
+/* ── Hero ──────────────────────────────────────── */
+.hero { padding: 88px 0 24px; display: grid; grid-template-columns: 1fr 168px; gap: 48px; align-items: start; }
+.hero-eyebrow {
+  font-family: var(--mono); font-size: 12.5px; font-weight: 500;
+  color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--accent); display: inline-block; }
+.hero h1 {
+  font-family: var(--serif); font-size: clamp(40px, 6vw, 56px);
+  font-weight: 900; line-height: 1.15; letter-spacing: 0.01em;
+}
+.hero h1 .en { display: block; font-size: 0.42em; font-weight: 600; color: var(--ink-3); letter-spacing: 0.06em; margin-top: 10px; }
+.hero-role { margin-top: 22px; font-size: 17px; color: var(--ink-2); max-width: 56ch; }
+.hero-role strong { color: var(--ink); font-weight: 500; }
+.hero-tags { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-family: var(--mono); font-size: 12px; font-weight: 500;
+  color: var(--accent-deep); background: var(--accent-soft);
+  border: 1px solid rgba(46, 116, 181, 0.22);
+  padding: 5px 12px; border-radius: 999px; letter-spacing: 0.02em;
+}
+.hero-actions { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 500; text-decoration: none;
+  padding: 10px 20px; border-radius: 6px;
+  transition: all 0.2s var(--ease);
+}
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+.btn-ghost { border: 1px solid var(--hairline-dark); color: var(--ink); background: var(--paper-raised); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.hero-photo {
+  width: 168px; aspect-ratio: 3/4; object-fit: cover;
+  border-radius: 8px; border: 1px solid var(--hairline);
+  filter: saturate(0.96);
+}
+.hero-meta {
+  margin-top: 40px; padding-top: 22px;
+  border-top: 1px solid var(--hairline);
+  display: flex; flex-wrap: wrap; gap: 12px 36px;
+  font-size: 13.5px; color: var(--ink-2);
+}
+.hero-meta span b { color: var(--ink); font-weight: 500; }
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; padding-top: 56px; }
+  .hero-photo { order: -1; width: 120px; }
+}
+
+/* ── Metrics ───────────────────────────────────── */
+.metrics {
+  margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--hairline); border-radius: 8px;
+  background: var(--paper-raised); overflow: hidden;
+}
+.metric { padding: 22px 20px; border-right: 1px solid var(--hairline); }
+.metric:last-child { border-right: none; }
+.metric-num { font-family: var(--serif); font-size: 32px; font-weight: 700; color: var(--accent); line-height: 1.2; }
+.metric-label { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; }
+@media (max-width: 640px) { .metrics { grid-template-columns: repeat(2, 1fr); } .metric:nth-child(2) { border-right: none; } .metric:nth-child(-n+2) { border-bottom: 1px solid var(--hairline); } }
+
+/* ── Research directions ───────────────────────── */
+.dir-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.dir-card {
+  border: 1px solid var(--hairline); border-radius: 8px;
+  background: var(--paper-raised); padding: 26px 24px;
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.dir-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.dir-num { font-family: var(--mono); font-size: 11px; color: var(--ink-3); letter-spacing: 0.1em; }
+.dir-title { font-family: var(--serif); font-size: 18px; font-weight: 700; margin: 10px 0 10px; }
+.dir-desc { font-size: 13.5px; color: var(--ink-2); line-height: 1.8; }
+@media (max-width: 720px) { .dir-grid { grid-template-columns: 1fr; } }
+
+/* ── Publications ──────────────────────────────── */
+.pub-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.filter-chip {
+  font-family: var(--mono); font-size: 12px; font-weight: 500;
+  border: 1px solid var(--hairline-dark); background: transparent;
+  color: var(--ink-2); padding: 6px 14px; border-radius: 999px;
+  cursor: pointer; transition: all 0.2s var(--ease);
+}
+.filter-chip:hover { border-color: var(--accent); color: var(--accent); }
+.filter-chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pub-list { list-style: none; }
+.pub-item {
+  display: grid; grid-template-columns: 64px 1fr; gap: 20px;
+  padding: 22px 0; border-bottom: 1px solid var(--hairline);
+  transition: opacity 0.3s var(--ease);
+}
+.pub-item.hide { display: none; }
+.pub-year { font-family: var(--mono); font-size: 13px; color: var(--ink-3); padding-top: 3px; }
+.pub-title { font-size: 15.5px; font-weight: 500; line-height: 1.6; }
+.pub-title .mark { color: var(--accent); font-weight: 700; }
+.pub-venue { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip {
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 4px;
+}
+.chip-venue { background: var(--ink); color: #fff; }
+.chip-accept { background: var(--accent-soft); color: var(--accent-deep); border: 1px solid rgba(46,116,181,0.25); }
+.chip-review { background: transparent; color: var(--ink-2); border: 1px dashed var(--hairline-dark); }
+.chip-role { background: transparent; color: var(--ink-3); border: 1px solid var(--hairline); }
+.pub-note { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+.pub-foot { margin-top: 18px; font-size: 13px; color: var(--ink-3); font-family: var(--mono); }
+
+/* ── Experience timeline ───────────────────────── */
+.tl { position: relative; padding-left: 28px; }
+.tl::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1px; background: var(--hairline-dark); }
+.tl-item { position: relative; padding: 0 0 40px; }
+.tl-item:last-child { padding-bottom: 8px; }
+.tl-item::before {
+  content: ""; position: absolute; left: -26px; top: 8px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--paper); border: 2px solid var(--accent);
+}
+.tl-date { font-family: var(--mono); font-size: 12px; color: var(--accent); font-weight: 500; letter-spacing: 0.04em; }
+.tl-role { font-family: var(--serif); font-size: 18px; font-weight: 700; margin: 6px 0 2px; }
+.tl-org { font-size: 14px; color: var(--ink-2); margin-bottom: 12px; }
+.tl-points { list-style: none; }
+.tl-points li { font-size: 14px; color: var(--ink-2); padding-left: 18px; position: relative; margin-bottom: 6px; }
+.tl-points li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); font-size: 12px; }
+.tl-points b { color: var(--ink); font-weight: 500; }
+
+/* ── Demo highlight ────────────────────────────── */
+.demo-card {
+  border: 1px solid var(--hairline); border-radius: 10px;
+  background: linear-gradient(180deg, var(--paper-raised), var(--paper));
+  padding: 36px; position: relative; overflow: hidden;
+}
+.demo-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent 70%);
+}
+.demo-eyebrow { font-family: var(--mono); font-size: 11.5px; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; }
+.demo-title { font-family: var(--serif); font-size: 24px; font-weight: 700; margin: 10px 0 14px; }
+.demo-desc { font-size: 14.5px; color: var(--ink-2); max-width: 62ch; }
+.demo-flow {
+  margin: 24px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 12px;
+}
+.flow-node { border: 1px solid var(--hairline-dark); border-radius: 6px; padding: 6px 12px; background: var(--paper-raised); color: var(--ink-2); }
+.flow-arrow { color: var(--accent); font-weight: 600; }
+.demo-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+
+/* ── Demo figure gallery ───────────────────────── */
+.demo-gallery {
+  margin: 26px 0 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+}
+.demo-fig {
+  border: 1px solid var(--hairline); border-radius: 8px; overflow: hidden;
+  background: #fff; transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.demo-fig:hover { border-color: var(--accent); transform: translateY(-2px); }
+.demo-fig img { width: 100%; aspect-ratio: 4/3; object-fit: contain; display: block; background: #fff; }
+.demo-fig figcaption {
+  padding: 10px 12px; font-size: 12px; color: var(--ink-2); line-height: 1.6;
+  border-top: 1px solid var(--hairline);
+}
+.demo-fig figcaption b { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
+@media (max-width: 720px) { .demo-gallery { grid-template-columns: 1fr; } }
+
+/* ── Awards ────────────────────────────────────── */
+.award-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.award-item {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding: 13px 0; border-bottom: 1px solid var(--hairline); font-size: 14px;
+}
+.award-item .yr { font-family: var(--mono); font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+@media (max-width: 640px) { .award-grid { grid-template-columns: 1fr; } }
+
+/* ── Contact / footer ──────────────────────────── */
+.contact-wrap { text-align: center; padding: 48px 0 24px; }
+.contact-title { font-family: var(--serif); font-size: 30px; font-weight: 700; }
+.contact-sub { margin: 14px auto 28px; color: var(--ink-2); font-size: 15px; max-width: 52ch; }
+footer {
+  border-top: 1px solid var(--hairline); margin-top: 48px;
+  padding: 28px 24px 40px; text-align: center;
+  font-size: 12.5px; color: var(--ink-3);
+}
+footer .mono { font-family: var(--mono); }
+
+/* ── Reveal motion ─────────────────────────────── */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-name">柯熔基</span>
+    <div class="nav-links">
+      <a href="#research" data-nav>研究方向</a>
+      <a href="#publications" data-nav>论文发表</a>
+      <a href="#experience" data-nav>实习经历</a>
+      <a href="#demo" data-nav>MolScout</a>
+      <a href="#awards" data-nav>荣誉奖项</a>
+      <a href="#contact" class="nav-cta" data-nav>联系我</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- ── Hero ── -->
+  <header class="hero">
+    <div>
+      <div class="hero-eyebrow">AI for Science · PhD</div>
+      <h1>柯熔基<span class="en">KE RONGJI</span></h1>
+      <p class="hero-role">
+        华北电力大学<strong>人工智能</strong>专业博士生。聚焦<strong>配体-靶点相互作用预测与可解释性</strong>、
+        <strong>多智能体科研工作流</strong>与<strong>生成模型</strong>——把已验证的科研成果，
+        装进可执行、可验证的智能体里。
+      </p>
+      <div class="hero-tags">
+        <span class="tag">AI for Science</span>
+        <span class="tag">Drug Discovery</span>
+        <span class="tag">Multi-Agent</span>
+        <span class="tag">Diffusion / Mamba</span>
+        <span class="tag">LLM Engineering</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:kerongji999@foxmail.com">kerongji999@foxmail.com</a>
+        <a class="btn btn-ghost" href="#publications">查看论文</a>
+      </div>
+      <div class="hero-meta">
+        <span>现居 <b>北京</b></span>
+        <span>实习可到岗 <b>2026 年 8 月</b></span>
+        <span>英语 <b>CET-6</b></span>
+      </div>
+    </div>
+    <img class="hero-photo" src="assets/photo.jpg" alt="柯熔基证件照">
+  </header>
+
+  <!-- ── Metrics ── -->
+  <div class="metrics reveal">
+    <div class="metric"><div class="metric-num" data-count="10">0</div><div class="metric-label">论文发表 / 在审</div></div>
+    <div class="metric"><div class="metric-num" data-count="8">0</div><div class="metric-label">第一作者论文</div></div>
+    <div class="metric"><div class="metric-num" data-count="1">0</div><div class="metric-label">授权发明专利</div></div>
+    <div class="metric"><div class="metric-num" data-count="3">0</div><div class="metric-label">段 AI 实习 / 科研助理</div></div>
+  </div>
+
+  <!-- ── Research ── -->
+  <section id="research">
+    <div class="sec-head"><span class="sec-index">01</span><h2 class="sec-title">研究方向</h2><span class="sec-rule"></span></div>
+    <div class="dir-grid">
+      <div class="dir-card reveal">
+        <div class="dir-num">R.01</div>
+        <h3 class="dir-title">AI for Science · 药物发现</h3>
+        <p class="dir-desc">配体-靶点结合活性预测：SMILES + 3D 分子网格双表示，Mamba 状态空间模型与交叉注意力两步融合；DUD-E 基准 102 个靶点 AUC 0.99，官能团级可解释性。</p>
+      </div>
+      <div class="dir-card reveal">
+        <div class="dir-num">R.02</div>
+        <h3 class="dir-title">多智能体系统</h3>
+        <p class="dir-desc">基于 LangGraph 的多智能体教学仿真：IQ 调制的学习者状态转移与 ADHD 注意力干扰建模；「掌握度 × Bloom 认知层级 × 置信度」三维结构化知识库，滑动窗口压缩驱动增量更新。</p>
+      </div>
+      <div class="dir-card reveal">
+        <div class="dir-num">R.03</div>
+        <h3 class="dir-title">生成模型</h3>
+        <p class="dir-desc">图像修复与文本引导生成：扩散模型、Normalizing Flow、频域建模与 PDE 结构约束；一作论文发表于 IEEE TVCG、Knowledge-Based Systems 等。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Publications ── -->
+  <section id="publications">
+    <div class="sec-head"><span class="sec-index">02</span><h2 class="sec-title">论文发表</h2><span class="sec-rule"></span></div>
+    <div class="pub-filters">
+      <button class="filter-chip on" data-filter="all">全部</button>
+      <button class="filter-chip" data-filter="ai4s">AI4S</button>
+      <button class="filter-chip" data-filter="agent">智能体</button>
+      <button class="filter-chip" data-filter="gen">生成模型</button>
+    </div>
+    <ul class="pub-list">
+      <li class="pub-item reveal" data-cat="ai4s">
+        <span class="pub-year">2026</span>
+        <div>
+          <div class="pub-title"><span class="mark">[一作]</span> DTFF: Ligand-Based Drug–Protein Interaction Prediction with Two-step Feature Fusion and Interpretable Functional Group Identification</div>
+          <div class="pub-venue"><span class="chip chip-venue">ESWA</span><span class="chip chip-review">在审</span><span class="chip chip-role">中科院一区</span></div>
+          <div class="pub-note">Mamba 状态空间模型 + 交叉注意力两步融合；DUD-E 102 靶点 AUC 0.9897；分子/靶点双层级可解释评分。</div>
+        </div>
+      </li>
+      <li class="pub-item reveal" data-cat="ai4s">
+        <span class="pub-year">2026</span>
+        <div>
+          <div class="pub-title"><span class="mark">[一作]</span> DL-FSG: Deep Learning on Fusion of Chemical Sequences and Molecular Grids for Target-Specific Virtual Screening</div>
+          <div class="pub-venue"><span class="chip chip-venue">ICBBB</span><span class="chip chip-accept">已发表</span></div>
+          <div class="pub-note">SMILES + 3D 网格双表示，交叉注意力融合；DUD-E AUC 0.9910，计算效率最优。</div>
+        </div>
+      </li>
+      <li class="pub-item reveal" data-cat="agent">
+        <span class="pub-year">2026</span>
+        <div>
+          <div class="pub-title"><span class="mark">[一作]</span> Simulating ADHD Learners: A Multi-Agent Framework for Evaluating AI Teaching Assistants</div>
+          <div class="pub-venue"><span class="chip chip-venue">ICMLC</span><span class="chip chip-accept">已发表</span></div>
+          <div class="pub-note">LangGraph 多智能体仿真：IQ 调制学习者状态转移 + ADHD 注意力干扰量化建模；三维结构化知识库 + 滑动窗口更新机制。</div>
+        </div>
+      </li>
+      <li class="pub-item reveal" data-cat="gen">
+        <span class="pub-year">2026</span>
+        <div>
+          <div class="pub-title"><span class="mark">[一作]</span> SegPainter: User-Controllable Face Inpainting via Mamba with Semantic-Guided State Space Model</div>
+          <div class="pub-venue"><span class="chip chip-venue">IEEE TVCG</span><span class="chip chip-accept">已发表</span><span class="chip chip-role">CCF-A</span></div>
+          <div class="pub-note">语义引导状态空间模型 + 三向扫描机制；SAM 分割图驱动的用户可控人脸修复。</div>
+        </div>
+      </li>
+      <li class="pub-item reveal" data-cat="gen">
+        <span class="pub-year">2026</span>
+        <div>
+          <div class="pub-title"><span class="mark">[一作]</span> ShiftFlow: Prior Distribution Complement Network with Shift Flow for Image Inpainting</div>
+          <div class="pub-venue"><span class="chip chip-venue">IEEE TCSVT</span><span class="chip chip-review">在审</span></div>
+          <div class="pub-note">训练期学习缺失内容先验分布，推理期以 Shift 因子自适应重建先验特征。</div>
+        </div>
+      </li>
+      <li class="pub-item reveal" data-cat="gen">
+        <span class="pub-year">2026</span>
+        <div>
+          <div class="pub-title"><span class="mark">[一作]</span> LHNet: Limited-Complexity and High-Robustness Network for Large-Mask Image Inpainting</div>
+          <div class="pub-venue"><span class="chip chip-venue">IEEE TETCI</span><span class="chip chip-review">在审</span></div>
+          <div class="pub-note">小波分解限定输入表示复杂度，稀疏表示扩展特征候选空间，FID 降低约 50%。</div>
+        </div>
+      </li>
+      <li class="pub-item reveal" data-cat="gen">
+        <span class="pub-year">2026</span>
+        <div>
+          <div class="pub-title"><span class="mark">[一作]</span> TSAD: Transition-Stable Asynchronous Diffusion for Fine-Grained Text-to-Image Alignment</div>
+          <div class="pub-venue"><span class="chip chip-venue">EAAI</span><span class="chip chip-review">在审</span></div>
+          <div class="pub-note">免训练异步扩散调度：状态回滚 + 多步切换机制，提升细粒度文图对齐。</div>
+        </div>
+      </li>
+      <li class="pub-item reveal" data-cat="gen">
+        <span class="pub-year">2025</span>
+        <div>
+          <div class="pub-title"><span class="mark">[一作]</span> TRDM: Text-Referenced Residual Diffusion Model for Text Image Inpainting</div>
+          <div class="pub-venue"><span class="chip chip-venue">KBS</span><span class="chip chip-accept">已发表</span><span class="chip chip-role">中科院一区</span></div>
+          <div class="pub-note">以人类意图为引导的文本图像修复新范式；潜空间残差扩散 + 语义查询模块。</div>
+        </div>
+      </li>
+      <li class="pub-item reveal" data-cat="gen">
+        <span class="pub-year">2025</span>
+        <div>
+          <div class="pub-title"><span class="mark">[二作]</span> PINet: PDE Inpainting Network with Mask-Aware Partial Differential Convolution</div>
+          <div class="pub-venue"><span class="chip chip-venue">IEEE TMM</span><span class="chip chip-review">在审</span></div>
+          <div class="pub-note">PDE 空间结构显式建模 + 渐进自适应特征增强，缓解迭代误差累积。</div>
+        </div>
+      </li>
+      <li class="pub-item reveal" data-cat="gen">
+        <span class="pub-year">2024</span>
+        <div>
+          <div class="pub-title"><span class="mark">[二作]</span> AFNN: Adaptive Fourier Neural Network for Large-Mask Image Inpainting</div>
+          <div class="pub-venue"><span class="chip chip-venue">JIFS</span><span class="chip chip-accept">已发表</span></div>
+          <div class="pub-note">傅里叶全局感受野 + 空频联合注意力；同成果获授权发明专利 1 项。</div>
+        </div>
+      </li>
+    </ul>
+    <p class="pub-foot">// 另获第五届全国应用统计案例大赛三等奖（HIV-1 耐药突变位点识别，XGBoost）</p>
+  </section>
+
+  <!-- ── Experience ── -->
+  <section id="experience">
+    <div class="sec-head"><span class="sec-index">03</span><h2 class="sec-title">实习与科研经历</h2><span class="sec-rule"></span></div>
+    <div class="tl">
+      <div class="tl-item reveal">
+        <div class="tl-date">2026.07 — 至今</div>
+        <h3 class="tl-role">AI 应用开发工程师</h3>
+        <div class="tl-org">深圳指数科技有限公司</div>
+        <ul class="tl-points">
+          <li><b>LLM Agent 平台：</b>负责 AI 辅助设计平台（3 个 FastAPI 微服务 + React SPA）的开发与维护；Dify 工作流 + DashScope 大模型构建任务型 Agent，实现「程序化检查 + LLM 审查」智能审查闭环与增量审查。</li>
+          <li><b>Vibe Coding 知识工程：</b>以 Claude Code 为核心开发工具，设计三层协作框架——编写 CLAUDE.md 约束（服务边界、启动顺序、开发流程与代码规范）；建立 memory/ 按任务记录代码逻辑与关键决策（INDEX.md 索引），保障跨会话上下文连续；以 /ce-compound 将已解决问题沉淀至 docs/solutions 知识库，实现经验逐次累积复用。该体系支撑下根因修复 12 个检查节点静默失效的 P0 级 Bug。</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">2025.02 — 2025.08</div>
+        <h3 class="tl-role">科研助理</h3>
+        <div class="tl-org">香港都会大学 · 科技学院</div>
+        <ul class="tl-points">
+          <li><b>AI4S 虚拟筛选：</b>设计 Target-specific 深度学习模型，102 种蛋白靶点药物分子活性预测准确率超 99%（DUD-E SOTA）。</li>
+          <li><b>可解释性：</b>设计双层级评分函数，量化官能团贡献，定位靶点结合关键基团。</li>
+          <li><b>多智能体教学仿真：</b>基于 LangGraph 构建多智能体仿真框架：设计 IQ 调制的学习者状态转移模型与 ADHD 注意力干扰模型（11 类课堂干扰事件、按模态加权量化）；构建「掌握度 × Bloom 认知层级 × 置信度」三维结构化 JSON 知识库，以滑动窗口压缩驱动每 3 轮对话的知识更新，覆盖个体与群体（一对多、资源受限）学习者场景。</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">2024.03 — 2024.08</div>
+        <h3 class="tl-role">语音算法实习生</h3>
+        <div class="tl-org">网易有道 · 人工智能产品部</div>
+        <ul class="tl-points">
+          <li><b>TTS：</b>微调 GPTSoVits 合成多角色英文音色，音色自然度主观提升 50%，数据流程效率提升 2 倍。</li>
+          <li><b>NLP / LLM：</b>BERT 系列微调文本分类准确率 99%；微调 Qwen-72B 生成 manim 解题动画代码（准确率 70%），Streamlit 网页化落地。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Demo ── -->
+  <section id="demo">
+    <div class="sec-head"><span class="sec-index">04</span><h2 class="sec-title">代表项目 · MolScout</h2><span class="sec-rule"></span></div>
+    <div class="demo-card reveal">
+      <div class="demo-eyebrow">Drug Discovery Agent · 深势科技「追光计划」Demo</div>
+      <h3 class="demo-title">MolScout —— 药物虚拟筛选与可解释性分析智能体</h3>
+      <p class="demo-desc">
+        输入靶点与候选分子（SMILES），智能体自动完成文献检索、配体-靶点活性预测（DL-FSG / MambaDTI 内核）、
+        官能团级可解释性分析与置信度门控，输出「预测 + 证据 + 置信度」三位一体的结构化调研报告。
+        每条结论均可溯源到具体子结构证据，从机制上抑制 LLM 幻觉。
+      </p>
+      <div class="demo-flow">
+        <span class="flow-node">parse_task</span><span class="flow-arrow">→</span>
+        <span class="flow-node">retrieve</span><span class="flow-arrow">→</span>
+        <span class="flow-node">predict</span><span class="flow-arrow">→</span>
+        <span class="flow-node">interpret</span><span class="flow-arrow">→</span>
+        <span class="flow-node">confidence_gate</span><span class="flow-arrow">→</span>
+        <span class="flow-node">report</span>
+      </div>
+      <div class="demo-gallery">
+        <figure class="demo-fig">
+          <img src="assets/dtff-architecture.png" alt="DTFF 模型架构：SMILES 与 3D 网格双表示，GSSM 与交叉注意力两步融合" loading="lazy">
+          <figcaption><b>Architecture</b>DTFF 预测内核：SMILES + 3D 网格双表示，GSSM（Mamba）+ 交叉注意力两步融合</figcaption>
+        </figure>
+        <figure class="demo-fig">
+          <img src="assets/dl-fsg-dud-e-auc-aupr.png" alt="DL-FSG 在 DUD-E 102 个靶点上的 AUC/AUPR 与基线模型对比" loading="lazy">
+          <figcaption><b>Results · ICBBB 2026</b>DUD-E 102 靶点 AUC/AUPR 全面领先基线（紫线为本模型）</figcaption>
+        </figure>
+        <figure class="demo-fig">
+          <img src="assets/egfr-functional-groups.jpg" alt="评分函数高亮 EGFR 靶向分子的关键官能团" loading="lazy">
+          <figcaption><b>Interpretability · ESWA 在审</b>评分函数高亮 EGFR 靶向分子关键官能团，结论可溯源</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Awards ── -->
+  <section id="awards">
+    <div class="sec-head"><span class="sec-index">05</span><h2 class="sec-title">荣誉奖项</h2><span class="sec-rule"></span></div>
+    <div class="award-grid">
+      <div class="award-item reveal"><span>授权发明专利 · 基于深度学习的大缺失率图像修复方法</span><span class="yr">2023.10</span></div>
+      <div class="award-item reveal"><span>京津冀数学与统计学研究生学术论坛 · 二等奖</span><span class="yr">2023.07</span></div>
+      <div class="award-item reveal"><span>全国应用统计专业学位研究生案例大赛 · 三等奖</span><span class="yr">2022.10</span></div>
+      <div class="award-item reveal"><span>国家励志奖学金（三次）</span><span class="yr">2018—2020</span></div>
+      <div class="award-item reveal"><span>蓝桥杯广东赛区 C/C++ 程序设计 · 三等奖（两届）</span><span class="yr">2018—2019</span></div>
+      <div class="award-item reveal"><span>广东海洋大学优秀学生一等奖学金（两次）· 三好学生</span><span class="yr">2018—2020</span></div>
+    </div>
+  </section>
+
+  <!-- ── Contact ── -->
+  <section id="contact">
+    <div class="contact-wrap reveal">
+      <h2 class="contact-title">期待一次关于 AI for Science 的对话</h2>
+      <p class="contact-sub">无论是药物发现智能体、多模态科学文献理解，还是任何"值得认真做成的一件事"——欢迎来信交流。2026 年 8 月可到岗实习，每周可投入 5 天。</p>
+      <div class="hero-actions" style="justify-content:center">
+        <a class="btn btn-primary" href="mailto:kerongji999@foxmail.com">kerongji999@foxmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>柯熔基 · 华北电力大学 人工智能博士生</div>
+</footer>
+
+<script>
+// ── Publication filter ──
+document.querySelectorAll('.filter-chip').forEach(function (chip) {
+  chip.addEventListener('click', function () {
+    document.querySelectorAll('.filter-chip').forEach(function (c) { c.classList.remove('on'); });
+    chip.classList.add('on');
+    var cat = chip.dataset.filter;
+    document.querySelectorAll('.pub-item').forEach(function (item) {
+      item.classList.toggle('hide', cat !== 'all' && item.dataset.cat !== cat);
+    });
+  });
+});
+
+// ── Scroll reveal ──
+var io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+// ── Metric count-up ──
+var metricIO = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) {
+    if (!e.isIntersecting) return;
+    metricIO.unobserve(e.target);
+    var el = e.target, target = +el.dataset.count, t0 = null;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / 900, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.metric-num').forEach(function (el) { metricIO.observe(el); });
+
+// ── Active nav highlight ──
+var sections = ['research', 'publications', 'experience', 'demo', 'awards', 'contact'];
+var navMap = {};
+document.querySelectorAll('[data-nav]').forEach(function (a) {
+  navMap[a.getAttribute('href').slice(1)] = a;
+});
+function onScroll() {
+  var y = window.scrollY + 120, current = null;
+  sections.forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el && el.offsetTop <= y) current = id;
+  });
+  Object.keys(navMap).forEach(function (id) {
+    navMap[id].classList.toggle('active', id === current);
+  });
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+</script>
+</body>
+</html>
