@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>柯熔基 Ke Rongji — AI for Science · 药物发现 · 多智能体系统</title>
-<meta name="description" content="柯熔基的个人学术主页：华北电力大学人工智能博士生，研究方向为 AI for Science、药物虚拟筛选、多智能体系统与生成模型。">
+<meta name="description" content="柯熔基的个人学术主页：华北电力大学人工智能博士生，研究方向为 AI for Science、药物发现智能体（虚拟筛选与可验证分子优化）、多智能体系统与生成模型。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -315,7 +315,6 @@ footer .mono { font-family: var(--mono); }
         <a class="btn btn-ghost" href="#publications">查看论文</a>
       </div>
       <div class="hero-meta">
-        <span>现居 <b>北京</b></span>
         <span>英语 <b>CET-6</b></span>
       </div>
     </div>
@@ -451,12 +450,13 @@ footer .mono { font-family: var(--mono); }
     <div class="sec-head"><span class="sec-index">03</span><h2 class="sec-title">实习与科研经历</h2><span class="sec-rule"></span></div>
     <div class="tl">
       <div class="tl-item reveal">
-        <div class="tl-date">2026.07 — 至今</div>
+        <div class="tl-date">2025.08 — 2025.12</div>
         <h3 class="tl-role">AI 应用开发工程师</h3>
         <div class="tl-org">深圳指数科技有限公司</div>
         <ul class="tl-points">
-          <li><b>LLM Agent 平台：</b>负责 AI 辅助设计平台（3 个 FastAPI 微服务 + React SPA）的开发与维护；Dify 工作流 + DashScope 大模型构建任务型 Agent，实现「程序化检查 + LLM 审查」智能审查闭环与增量审查。</li>
-          <li><b>Vibe Coding 知识工程：</b>以 Claude Code 为核心开发工具，设计三层协作框架——编写 CLAUDE.md 约束（服务边界、启动顺序、开发流程与代码规范）；建立 memory/ 按任务记录代码逻辑与关键决策（INDEX.md 索引），保障跨会话上下文连续；以 /ce-compound 将已解决问题沉淀至 docs/solutions 知识库，实现经验逐次累积复用。该体系支撑下根因修复 12 个检查节点静默失效的 P0 级 Bug。</li>
+          <li><b>设计方案系统：</b>需求驱动的设计文档生成工作流：多轮对话引导需求粒度由粗至中，经最小系统假设、正交模块化、业务规则假设与格式清洗，按知识库规模分级匹配方案（小库 Prompt 注入 / 大库 RAG 检索），跨模型交叉校验抑制模式坍塌；复杂设计拆分为小节点逐一「生成-校验」，避免误差累积。</li>
+          <li><b>规则校验系统：</b>工具与大模型协同的规则校验：规则细化量化后工具初检、分组 LLM 复查；量化计算交由程序化预检、预检代码注入 Prompt 提升鲁棒性；中间格式转换（参数→JSON、连接关系→Mermaid）化解两万行级文件输入的正确率与超时风险；辐射式影响分析实现增量式重检。</li>
+          <li><b>Vibe Coding 工程：</b>以 Claude Code 为核心开发工具，设计三层协作框架——编写 CLAUDE.md 约束（服务边界、启动顺序、开发流程与代码规范）；建立 memory/ 按任务记录代码逻辑与关键决策（INDEX.md 索引），保障跨会话上下文连续；以 /ce-compound 将已解决问题沉淀至 docs/solutions 知识库，实现经验逐次累积复用。</li>
         </ul>
       </div>
       <div class="tl-item reveal">
@@ -485,19 +485,20 @@ footer .mono { font-family: var(--mono); }
   <section id="demo">
     <div class="sec-head"><span class="sec-index">04</span><h2 class="sec-title">代表项目 · MolScout</h2><span class="sec-rule"></span></div>
     <div class="demo-card reveal">
-      <div class="demo-eyebrow">Drug Discovery Agent · 深势科技「追光计划」Demo</div>
-      <h3 class="demo-title">MolScout —— 药物虚拟筛选与可解释性分析智能体</h3>
+      <div class="demo-eyebrow">Drug Discovery Agent · RLVR</div>
+      <h3 class="demo-title">MolScout —— 基于可验证奖励的分子优化智能体</h3>
       <p class="demo-desc">
-        输入靶点与候选分子（SMILES），智能体自动完成文献检索、配体-靶点活性预测（DL-FSG / MambaDTI 内核）、
-        官能团级可解释性分析与置信度门控，输出「预测 + 证据 + 置信度」三位一体的结构化调研报告。
-        每条结论均可溯源到具体子结构证据，从机制上抑制 LLM 幻觉。
+        输入靶点参考分子与自然语言优化目标，智能体自动提取靶点特异性约束并生成可执行验证程序
+        （RDKit 规则 + DL-FSG / MambaDTI 活性预测内核），以 GRPO 可验证奖励驱动分子优化：
+        每个候选必须逐项通过客观程序验证，从机制上避免 reward hacking，
+        全程产出可审计的编辑推理链与事实性轨迹分析，打通「筛选 → 优化 → 再验证」闭环。
       </p>
       <div class="demo-flow">
-        <span class="flow-node">parse_task</span><span class="flow-arrow">→</span>
-        <span class="flow-node">retrieve</span><span class="flow-arrow">→</span>
-        <span class="flow-node">predict</span><span class="flow-arrow">→</span>
-        <span class="flow-node">interpret</span><span class="flow-arrow">→</span>
-        <span class="flow-node">confidence_gate</span><span class="flow-arrow">→</span>
+        <span class="flow-node">parse_goal</span><span class="flow-arrow">→</span>
+        <span class="flow-node">reward_codegen</span><span class="flow-arrow">→</span>
+        <span class="flow-node">grpo_optimize</span><span class="flow-arrow">→</span>
+        <span class="flow-node">verify_gate</span><span class="flow-arrow">→</span>
+        <span class="flow-node">trace_analysis</span><span class="flow-arrow">→</span>
         <span class="flow-node">report</span>
       </div>
       <div class="demo-gallery">
