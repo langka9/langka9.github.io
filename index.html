@@ -7,7 +7,7 @@
 <meta name="description" content="柯熔基的个人学术主页：华北电力大学人工智能博士生，研究方向为 AI for Science、药物发现智能体（虚拟筛选与可验证分子优化）、多智能体系统与生成模型。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;600;700;900&family=Noto+Sans:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ── Design Tokens ─────────────────────────────── */
 :root {
@@ -229,6 +229,7 @@ section { padding: 72px 0 8px; }
 .flow-node { border: 1px solid var(--hairline-dark); border-radius: 6px; padding: 6px 12px; background: var(--paper-raised); color: var(--ink-2); }
 .flow-arrow { color: var(--accent); font-weight: 600; }
 .demo-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.demo-card + .demo-card { margin-top: 28px; }
 
 /* ── Demo figure gallery ───────────────────────── */
 .demo-gallery {
@@ -274,20 +275,38 @@ footer .mono { font-family: var(--mono); }
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ── Language toggle ────────────────────────────── */
+.lang-toggle {
+  font-family: var(--mono);
+  font-size: 12px; font-weight: 600;
+  border: 1px solid var(--hairline-dark); background: transparent;
+  color: var(--ink-2); padding: 6px 12px; border-radius: 6px;
+  cursor: pointer; transition: all 0.2s var(--ease);
+  letter-spacing: 0.05em;
+}
+.lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── English-mode font override ─────────────────── */
+html[lang="en"] {
+  --serif: "Noto Serif", "Noto Serif SC", serif;
+  --sans: "Noto Sans", "Noto Sans SC", sans-serif;
+}
 </style>
 </head>
 <body>
 
 <nav>
   <div class="nav-inner">
-    <span class="nav-name">柯熔基</span>
+    <span class="nav-name" data-zh="柯熔基" data-en="Rongji Ke">柯熔基</span>
     <div class="nav-links">
-      <a href="#research" data-nav>研究方向</a>
-      <a href="#publications" data-nav>论文发表</a>
-      <a href="#experience" data-nav>实习经历</a>
-      <a href="#demo" data-nav>MolScout</a>
-      <a href="#awards" data-nav>荣誉奖项</a>
-      <a href="#contact" class="nav-cta" data-nav>联系我</a>
+      <a href="#research" data-nav data-zh="研究方向" data-en="Research">研究方向</a>
+      <a href="#publications" data-nav data-zh="论文发表" data-en="Publications">论文发表</a>
+      <a href="#experience" data-nav data-zh="实习经历" data-en="Experience">实习经历</a>
+      <a href="#demo" data-nav data-zh="代表项目" data-en="Featured Projects">代表项目</a>
+      <a href="#awards" data-nav data-zh="荣誉奖项" data-en="Honors & Awards">荣誉奖项</a>
+      <button class="lang-toggle" id="langToggle" aria-label="Switch language"><span data-zh="EN" data-en="中文">EN</span></button>
+      <a href="#contact" class="nav-cta" data-nav data-zh="联系我" data-en="Contact">联系我</a>
     </div>
   </div>
 </nav>
@@ -299,9 +318,9 @@ footer .mono { font-family: var(--mono); }
       <div class="hero-eyebrow">AI for Science · PhD</div>
       <h1>柯熔基<span class="en">KE RONGJI</span></h1>
       <p class="hero-role">
-        华北电力大学<strong>人工智能</strong>专业博士生。聚焦<strong>配体-靶点相互作用预测与可解释性</strong>、
+        <span data-zh="华北电力大学人工智能专业博士生。聚焦配体-靶点相互作用预测与可解释性、多智能体科研工作流与生成模型——把已验证的科研成果，装进可执行、可验证的智能体里。" data-en="PhD candidate in Artificial Intelligence at North China Electric Power University. Focused on ligand–target interaction prediction &amp; interpretability, multi-agent research workflows, and generative models — packaging verified research into executable, verifiable agents.">华北电力大学<strong>人工智能</strong>专业博士生。聚焦<strong>配体-靶点相互作用预测与可解释性</strong>、
         <strong>多智能体科研工作流</strong>与<strong>生成模型</strong>——把已验证的科研成果，
-        装进可执行、可验证的智能体里。
+        装进可执行、可验证的智能体里。</span>
       </p>
       <div class="hero-tags">
         <span class="tag">AI for Science</span>
@@ -312,10 +331,10 @@ footer .mono { font-family: var(--mono); }
       </div>
       <div class="hero-actions">
         <a class="btn btn-primary" href="mailto:kerongji999@foxmail.com">kerongji999@foxmail.com</a>
-        <a class="btn btn-ghost" href="#publications">查看论文</a>
+        <a class="btn btn-ghost" href="#publications"><span data-zh="查看论文" data-en="View Publications">查看论文</span></a>
       </div>
       <div class="hero-meta">
-        <span>英语 <b>CET-6</b></span>
+        <span><span data-zh="英语" data-en="English">英语</span> <b>CET-6</b></span>
       </div>
     </div>
     <img class="hero-photo" src="assets/photo.jpg" alt="柯熔基证件照">
@@ -323,158 +342,158 @@ footer .mono { font-family: var(--mono); }
 
   <!-- ── Metrics ── -->
   <div class="metrics reveal">
-    <div class="metric"><div class="metric-num" data-count="10">0</div><div class="metric-label">论文发表 / 在审</div></div>
-    <div class="metric"><div class="metric-num" data-count="8">0</div><div class="metric-label">第一作者论文</div></div>
-    <div class="metric"><div class="metric-num" data-count="1">0</div><div class="metric-label">授权发明专利</div></div>
-    <div class="metric"><div class="metric-num" data-count="3">0</div><div class="metric-label">段 AI 实习 / 科研助理</div></div>
+    <div class="metric"><div class="metric-num" data-count="10">0</div><div class="metric-label" data-zh="论文发表 / 在审" data-en="Papers Published / Under Review">论文发表 / 在审</div></div>
+    <div class="metric"><div class="metric-num" data-count="8">0</div><div class="metric-label" data-zh="第一作者论文" data-en="First-Author Papers">第一作者论文</div></div>
+    <div class="metric"><div class="metric-num" data-count="1">0</div><div class="metric-label" data-zh="授权发明专利" data-en="Granted Patents">授权发明专利</div></div>
+    <div class="metric"><div class="metric-num" data-count="3">0</div><div class="metric-label" data-zh="段 AI 实习 / 科研助理" data-en="AI Internships / RA">段 AI 实习 / 科研助理</div></div>
   </div>
 
   <!-- ── Research ── -->
   <section id="research">
-    <div class="sec-head"><span class="sec-index">01</span><h2 class="sec-title">研究方向</h2><span class="sec-rule"></span></div>
+    <div class="sec-head"><span class="sec-index">01</span><h2 class="sec-title" data-zh="研究方向" data-en="Research Directions">研究方向</h2><span class="sec-rule"></span></div>
     <div class="dir-grid">
       <div class="dir-card reveal">
         <div class="dir-num">R.01</div>
-        <h3 class="dir-title">AI for Science · 药物发现</h3>
-        <p class="dir-desc">配体-靶点结合活性预测：SMILES + 3D 分子网格双表示，Mamba 状态空间模型与交叉注意力两步融合；DUD-E 基准 102 个靶点 AUC 0.99，官能团级可解释性。</p>
+        <h3 class="dir-title" data-zh="AI for Science · 药物发现" data-en="AI for Science · Drug Discovery">AI for Science · 药物发现</h3>
+        <p class="dir-desc"><span data-zh="配体-靶点结合活性预测：SMILES + 3D 分子网格双表示，Mamba 状态空间模型与交叉注意力两步融合；DUD-E 基准 102 个靶点 AUC 0.99，官能团级可解释性。" data-en="Ligand–target binding activity prediction: SMILES + 3D molecular grid dual representation, Mamba state-space model with cross-attention two-step fusion; DUD-E benchmark 102 targets AUC 0.99, functional-group-level interpretability.">配体-靶点结合活性预测：SMILES + 3D 分子网格双表示，Mamba 状态空间模型与交叉注意力两步融合；DUD-E 基准 102 个靶点 AUC 0.99，官能团级可解释性。</span></p>
       </div>
       <div class="dir-card reveal">
         <div class="dir-num">R.02</div>
-        <h3 class="dir-title">多智能体系统</h3>
-        <p class="dir-desc">基于 LangGraph 的多智能体教学仿真：IQ 调制的学习者状态转移与 ADHD 注意力干扰建模；「掌握度 × Bloom 认知层级 × 置信度」三维结构化知识库，滑动窗口压缩驱动增量更新。</p>
+        <h3 class="dir-title" data-zh="多智能体系统" data-en="Multi-Agent Systems">多智能体系统</h3>
+        <p class="dir-desc"><span data-zh="基于 LangGraph 的多智能体教学仿真：IQ 调制的学习者状态转移与 ADHD 注意力干扰建模；「掌握度 × Bloom 认知层级 × 置信度」三维结构化知识库，滑动窗口压缩驱动增量更新。" data-en="LangGraph-based multi-agent teaching simulation: IQ-modulated learner state transitions and ADHD attention interference modeling; 3D structured knowledge base (Mastery × Bloom × Confidence), sliding-window compression for incremental updates.">基于 LangGraph 的多智能体教学仿真：IQ 调制的学习者状态转移与 ADHD 注意力干扰建模；「掌握度 × Bloom 认知层级 × 置信度」三维结构化知识库，滑动窗口压缩驱动增量更新。</span></p>
       </div>
       <div class="dir-card reveal">
         <div class="dir-num">R.03</div>
-        <h3 class="dir-title">生成模型</h3>
-        <p class="dir-desc">图像修复与文本引导生成：扩散模型、Normalizing Flow、频域建模与 PDE 结构约束；一作论文发表于 IEEE TVCG、Knowledge-Based Systems 等。</p>
+        <h3 class="dir-title" data-zh="生成模型" data-en="Generative Models">生成模型</h3>
+        <p class="dir-desc"><span data-zh="图像修复与文本引导生成：扩散模型、Normalizing Flow、频域建模与 PDE 结构约束；一作论文发表于 IEEE TVCG、Knowledge-Based Systems 等。" data-en="Image inpainting and text-guided generation: diffusion models, Normalizing Flow, frequency-domain modeling, and PDE structural constraints; first-author papers in IEEE TVCG, Knowledge-Based Systems, etc.">图像修复与文本引导生成：扩散模型、Normalizing Flow、频域建模与 PDE 结构约束；一作论文发表于 IEEE TVCG、Knowledge-Based Systems 等。</span></p>
       </div>
     </div>
   </section>
 
   <!-- ── Publications ── -->
   <section id="publications">
-    <div class="sec-head"><span class="sec-index">02</span><h2 class="sec-title">论文发表</h2><span class="sec-rule"></span></div>
+    <div class="sec-head"><span class="sec-index">02</span><h2 class="sec-title" data-zh="论文发表" data-en="Publications">论文发表</h2><span class="sec-rule"></span></div>
     <div class="pub-filters">
-      <button class="filter-chip on" data-filter="all">全部</button>
-      <button class="filter-chip" data-filter="ai4s">AI4S</button>
-      <button class="filter-chip" data-filter="agent">智能体</button>
-      <button class="filter-chip" data-filter="gen">生成模型</button>
+      <button class="filter-chip on" data-filter="all" data-zh="全部" data-en="All">全部</button>
+      <button class="filter-chip" data-filter="ai4s" data-zh="AI4S" data-en="AI4S">AI4S</button>
+      <button class="filter-chip" data-filter="agent" data-zh="智能体" data-en="Agents">智能体</button>
+      <button class="filter-chip" data-filter="gen" data-zh="生成模型" data-en="Generative">生成模型</button>
     </div>
     <ul class="pub-list">
       <li class="pub-item reveal" data-cat="ai4s">
         <span class="pub-year">2026</span>
         <div>
-          <div class="pub-title"><span class="mark">[一作]</span> DTFF: Ligand-Based Drug–Protein Interaction Prediction with Two-step Feature Fusion and Interpretable Functional Group Identification</div>
-          <div class="pub-venue"><span class="chip chip-venue">ESWA</span><span class="chip chip-review">在审</span><span class="chip chip-role">中科院一区</span></div>
-          <div class="pub-note">Mamba 状态空间模型 + 交叉注意力两步融合；DUD-E 102 靶点 AUC 0.9897；分子/靶点双层级可解释评分。</div>
+          <div class="pub-title"><span class="mark" data-zh="[一作]" data-en="[1st]">[一作]</span> DTFF: Ligand-Based Drug–Protein Interaction Prediction with Two-step Feature Fusion and Interpretable Functional Group Identification</div>
+          <div class="pub-venue"><span class="chip chip-venue">ESWA</span><span class="chip chip-review" data-zh="在审" data-en="Under Review">在审</span><span class="chip chip-role" data-zh="中科院一区" data-en="CAS Q1">中科院一区</span></div>
+          <div class="pub-note"><span data-zh="Mamba 状态空间模型 + 交叉注意力两步融合；DUD-E 102 靶点 AUC 0.9897；分子/靶点双层级可解释评分。" data-en="Mamba SSM + cross-attention two-step fusion; DUD-E 102 targets AUC 0.9897; molecule/target dual-level interpretable scoring.">Mamba 状态空间模型 + 交叉注意力两步融合；DUD-E 102 靶点 AUC 0.9897；分子/靶点双层级可解释评分。</span></div>
         </div>
       </li>
       <li class="pub-item reveal" data-cat="ai4s">
         <span class="pub-year">2026</span>
         <div>
-          <div class="pub-title"><span class="mark">[一作]</span> DL-FSG: Deep Learning on Fusion of Chemical Sequences and Molecular Grids for Target-Specific Virtual Screening</div>
-          <div class="pub-venue"><span class="chip chip-venue">ICBBB</span><span class="chip chip-accept">已发表</span></div>
-          <div class="pub-note">SMILES + 3D 网格双表示，交叉注意力融合；DUD-E AUC 0.9910，计算效率最优。</div>
+          <div class="pub-title"><span class="mark" data-zh="[一作]" data-en="[1st]">[一作]</span> DL-FSG: Deep Learning on Fusion of Chemical Sequences and Molecular Grids for Target-Specific Virtual Screening</div>
+          <div class="pub-venue"><span class="chip chip-venue">ICBBB</span><span class="chip chip-accept" data-zh="已发表" data-en="Published">已发表</span></div>
+          <div class="pub-note"><span data-zh="SMILES + 3D 网格双表示，交叉注意力融合；DUD-E AUC 0.9910，计算效率最优。" data-en="SMILES + 3D grid dual representation, cross-attention fusion; DUD-E AUC 0.9910, best computational efficiency.">SMILES + 3D 网格双表示，交叉注意力融合；DUD-E AUC 0.9910，计算效率最优。</span></div>
         </div>
       </li>
       <li class="pub-item reveal" data-cat="agent">
         <span class="pub-year">2026</span>
         <div>
-          <div class="pub-title"><span class="mark">[一作]</span> Simulating ADHD Learners: A Multi-Agent Framework for Evaluating AI Teaching Assistants</div>
-          <div class="pub-venue"><span class="chip chip-venue">ICMLC</span><span class="chip chip-accept">已发表</span></div>
-          <div class="pub-note">LangGraph 多智能体仿真：IQ 调制学习者状态转移 + ADHD 注意力干扰量化建模；三维结构化知识库 + 滑动窗口更新机制。</div>
+          <div class="pub-title"><span class="mark" data-zh="[一作]" data-en="[1st]">[一作]</span> Simulating ADHD Learners: A Multi-Agent Framework for Evaluating AI Teaching Assistants</div>
+          <div class="pub-venue"><span class="chip chip-venue">ICMLC</span><span class="chip chip-accept" data-zh="已发表" data-en="Published">已发表</span></div>
+          <div class="pub-note"><span data-zh="LangGraph 多智能体仿真：IQ 调制学习者状态转移 + ADHD 注意力干扰量化建模；三维结构化知识库 + 滑动窗口更新机制。" data-en="LangGraph multi-agent simulation: IQ-modulated learner state transitions + ADHD attention interference quantification; 3D structured knowledge base + sliding-window update mechanism.">LangGraph 多智能体仿真：IQ 调制学习者状态转移 + ADHD 注意力干扰量化建模；三维结构化知识库 + 滑动窗口更新机制。</span></div>
         </div>
       </li>
       <li class="pub-item reveal" data-cat="gen">
         <span class="pub-year">2026</span>
         <div>
-          <div class="pub-title"><span class="mark">[一作]</span> SegPainter: User-Controllable Face Inpainting via Mamba with Semantic-Guided State Space Model</div>
-          <div class="pub-venue"><span class="chip chip-venue">IEEE TVCG</span><span class="chip chip-accept">已发表</span><span class="chip chip-role">CCF-A</span></div>
-          <div class="pub-note">语义引导状态空间模型 + 三向扫描机制；SAM 分割图驱动的用户可控人脸修复。</div>
+          <div class="pub-title"><span class="mark" data-zh="[一作]" data-en="[1st]">[一作]</span> SegPainter: User-Controllable Face Inpainting via Mamba with Semantic-Guided State Space Model</div>
+          <div class="pub-venue"><span class="chip chip-venue">IEEE TVCG</span><span class="chip chip-accept" data-zh="已发表" data-en="Published">已发表</span><span class="chip chip-role">CCF-A</span></div>
+          <div class="pub-note"><span data-zh="语义引导状态空间模型 + 三向扫描机制；SAM 分割图驱动的用户可控人脸修复。" data-en="Semantic-guided SSM + tri-directional scanning; SAM segmentation-driven user-controllable face inpainting.">语义引导状态空间模型 + 三向扫描机制；SAM 分割图驱动的用户可控人脸修复。</span></div>
         </div>
       </li>
       <li class="pub-item reveal" data-cat="gen">
         <span class="pub-year">2026</span>
         <div>
-          <div class="pub-title"><span class="mark">[一作]</span> ShiftFlow: Prior Distribution Complement Network with Shift Flow for Image Inpainting</div>
-          <div class="pub-venue"><span class="chip chip-venue">IEEE TCSVT</span><span class="chip chip-review">在审</span></div>
-          <div class="pub-note">训练期学习缺失内容先验分布，推理期以 Shift 因子自适应重建先验特征。</div>
+          <div class="pub-title"><span class="mark" data-zh="[一作]" data-en="[1st]">[一作]</span> ShiftFlow: Prior Distribution Complement Network with Shift Flow for Image Inpainting</div>
+          <div class="pub-venue"><span class="chip chip-venue">IEEE TCSVT</span><span class="chip chip-review" data-zh="在审" data-en="Under Review">在审</span></div>
+          <div class="pub-note"><span data-zh="训练期学习缺失内容先验分布，推理期以 Shift 因子自适应重建先验特征。" data-en="Learns prior distribution of missing content during training; adaptively reconstructs prior features via Shift factor at inference.">训练期学习缺失内容先验分布，推理期以 Shift 因子自适应重建先验特征。</span></div>
         </div>
       </li>
       <li class="pub-item reveal" data-cat="gen">
         <span class="pub-year">2026</span>
         <div>
-          <div class="pub-title"><span class="mark">[一作]</span> LHNet: Limited-Complexity and High-Robustness Network for Large-Mask Image Inpainting</div>
-          <div class="pub-venue"><span class="chip chip-venue">IEEE TETCI</span><span class="chip chip-review">在审</span></div>
-          <div class="pub-note">小波分解限定输入表示复杂度，稀疏表示扩展特征候选空间，FID 降低约 50%。</div>
+          <div class="pub-title"><span class="mark" data-zh="[一作]" data-en="[1st]">[一作]</span> LHNet: Limited-Complexity and High-Robustness Network for Large-Mask Image Inpainting</div>
+          <div class="pub-venue"><span class="chip chip-venue">IEEE TETCI</span><span class="chip chip-review" data-zh="在审" data-en="Under Review">在审</span></div>
+          <div class="pub-note"><span data-zh="小波分解限定输入表示复杂度，稀疏表示扩展特征候选空间，FID 降低约 50%。" data-en="Wavelet decomposition limits input representation complexity; sparse representation expands feature candidate space; FID reduced by ~50%.">小波分解限定输入表示复杂度，稀疏表示扩展特征候选空间，FID 降低约 50%。</span></div>
         </div>
       </li>
       <li class="pub-item reveal" data-cat="gen">
         <span class="pub-year">2026</span>
         <div>
-          <div class="pub-title"><span class="mark">[一作]</span> TSAD: Transition-Stable Asynchronous Diffusion for Fine-Grained Text-to-Image Alignment</div>
-          <div class="pub-venue"><span class="chip chip-venue">EAAI</span><span class="chip chip-review">在审</span></div>
-          <div class="pub-note">免训练异步扩散调度：状态回滚 + 多步切换机制，提升细粒度文图对齐。</div>
+          <div class="pub-title"><span class="mark" data-zh="[一作]" data-en="[1st]">[一作]</span> TSAD: Transition-Stable Asynchronous Diffusion for Fine-Grained Text-to-Image Alignment</div>
+          <div class="pub-venue"><span class="chip chip-venue">EAAI</span><span class="chip chip-review" data-zh="在审" data-en="Under Review">在审</span></div>
+          <div class="pub-note"><span data-zh="免训练异步扩散调度：状态回滚 + 多步切换机制，提升细粒度文图对齐。" data-en="Training-free asynchronous diffusion scheduling: state rollback + multi-step switching mechanism, improving fine-grained text-image alignment.">免训练异步扩散调度：状态回滚 + 多步切换机制，提升细粒度文图对齐。</span></div>
         </div>
       </li>
       <li class="pub-item reveal" data-cat="gen">
         <span class="pub-year">2025</span>
         <div>
-          <div class="pub-title"><span class="mark">[一作]</span> TRDM: Text-Referenced Residual Diffusion Model for Text Image Inpainting</div>
-          <div class="pub-venue"><span class="chip chip-venue">KBS</span><span class="chip chip-accept">已发表</span><span class="chip chip-role">中科院一区</span></div>
-          <div class="pub-note">以人类意图为引导的文本图像修复新范式；潜空间残差扩散 + 语义查询模块。</div>
+          <div class="pub-title"><span class="mark" data-zh="[一作]" data-en="[1st]">[一作]</span> TRDM: Text-Referenced Residual Diffusion Model for Text Image Inpainting</div>
+          <div class="pub-venue"><span class="chip chip-venue">KBS</span><span class="chip chip-accept" data-zh="已发表" data-en="Published">已发表</span><span class="chip chip-role" data-zh="中科院一区" data-en="CAS Q1">中科院一区</span></div>
+          <div class="pub-note"><span data-zh="以人类意图为引导的文本图像修复新范式；潜空间残差扩散 + 语义查询模块。" data-en="A new paradigm for text image inpainting guided by human intent; latent-space residual diffusion + semantic query module.">以人类意图为引导的文本图像修复新范式；潜空间残差扩散 + 语义查询模块。</span></div>
         </div>
       </li>
       <li class="pub-item reveal" data-cat="gen">
         <span class="pub-year">2025</span>
         <div>
-          <div class="pub-title"><span class="mark">[二作]</span> PINet: PDE Inpainting Network with Mask-Aware Partial Differential Convolution</div>
-          <div class="pub-venue"><span class="chip chip-venue">IEEE TMM</span><span class="chip chip-review">在审</span></div>
-          <div class="pub-note">PDE 空间结构显式建模 + 渐进自适应特征增强，缓解迭代误差累积。</div>
+          <div class="pub-title"><span class="mark" data-zh="[二作]" data-en="[2nd]">[二作]</span> PINet: PDE Inpainting Network with Mask-Aware Partial Differential Convolution</div>
+          <div class="pub-venue"><span class="chip chip-venue">IEEE TMM</span><span class="chip chip-review" data-zh="在审" data-en="Under Review">在审</span></div>
+          <div class="pub-note"><span data-zh="PDE 空间结构显式建模 + 渐进自适应特征增强，缓解迭代误差累积。" data-en="Explicit PDE spatial structure modeling + progressive adaptive feature enhancement, mitigating iterative error accumulation.">PDE 空间结构显式建模 + 渐进自适应特征增强，缓解迭代误差累积。</span></div>
         </div>
       </li>
       <li class="pub-item reveal" data-cat="gen">
         <span class="pub-year">2024</span>
         <div>
-          <div class="pub-title"><span class="mark">[二作]</span> AFNN: Adaptive Fourier Neural Network for Large-Mask Image Inpainting</div>
-          <div class="pub-venue"><span class="chip chip-venue">JIFS</span><span class="chip chip-accept">已发表</span></div>
-          <div class="pub-note">傅里叶全局感受野 + 空频联合注意力；同成果获授权发明专利 1 项。</div>
+          <div class="pub-title"><span class="mark" data-zh="[二作]" data-en="[2nd]">[二作]</span> AFNN: Adaptive Fourier Neural Network for Large-Mask Image Inpainting</div>
+          <div class="pub-venue"><span class="chip chip-venue">JIFS</span><span class="chip chip-accept" data-zh="已发表" data-en="Published">已发表</span></div>
+          <div class="pub-note"><span data-zh="傅里叶全局感受野 + 空频联合注意力；同成果获授权发明专利 1 项。" data-en="Fourier global receptive field + spatial-frequency joint attention; 1 granted patent from the same work.">傅里叶全局感受野 + 空频联合注意力；同成果获授权发明专利 1 项。</span></div>
         </div>
       </li>
     </ul>
-    <p class="pub-foot">// 另获第五届全国应用统计案例大赛三等奖（HIV-1 耐药突变位点识别，XGBoost）</p>
+    <p class="pub-foot">// <span data-zh="另获第五届全国应用统计案例大赛三等奖（HIV-1 耐药突变位点识别，XGBoost）" data-en="Also won 3rd prize in the 5th National Applied Statistics Case Competition (HIV-1 drug-resistance mutation identification, XGBoost)">另获第五届全国应用统计案例大赛三等奖（HIV-1 耐药突变位点识别，XGBoost）</span></p>
   </section>
 
   <!-- ── Experience ── -->
   <section id="experience">
-    <div class="sec-head"><span class="sec-index">03</span><h2 class="sec-title">实习与科研经历</h2><span class="sec-rule"></span></div>
+    <div class="sec-head"><span class="sec-index">03</span><h2 class="sec-title" data-zh="实习与科研经历" data-en="Experience">实习与科研经历</h2><span class="sec-rule"></span></div>
     <div class="tl">
       <div class="tl-item reveal">
         <div class="tl-date">2025.08 — 2025.12</div>
-        <h3 class="tl-role">AI 应用开发工程师</h3>
-        <div class="tl-org">深圳指数科技有限公司</div>
+        <h3 class="tl-role" data-zh="AI 应用开发工程师" data-en="AI Application Developer">AI 应用开发工程师</h3>
+        <div class="tl-org" data-zh="深圳指数科技有限公司" data-en="Shenzhen Index Technology Co., Ltd.">深圳指数科技有限公司</div>
         <ul class="tl-points">
-          <li><b>设计方案系统：</b>需求驱动的设计文档生成工作流：多轮对话引导需求粒度由粗至中，经最小系统假设、正交模块化、业务规则假设与格式清洗，按知识库规模分级匹配方案（小库 Prompt 注入 / 大库 RAG 检索），跨模型交叉校验抑制模式坍塌；复杂设计拆分为小节点逐一「生成-校验」，避免误差累积。</li>
-          <li><b>规则校验系统：</b>工具与大模型协同的规则校验：规则细化量化后工具初检、分组 LLM 复查；量化计算交由程序化预检、预检代码注入 Prompt 提升鲁棒性；中间格式转换（参数→JSON、连接关系→Mermaid）化解两万行级文件输入的正确率与超时风险；辐射式影响分析实现增量式重检。</li>
+          <li><span data-zh="设计方案系统：需求驱动的设计文档生成工作流：多轮对话引导需求粒度由粗至中，经最小系统假设、正交模块化、业务规则假设与格式清洗，按知识库规模分级匹配方案（小库 Prompt 注入 / 大库 RAG 检索），跨模型交叉校验抑制模式坍塌；复杂设计拆分为小节点逐一「生成-校验」，避免误差累积。" data-en="Design Proposal System: Requirement-driven design document generation workflow — multi-turn dialogue refines requirements from coarse to moderate, applies minimal-system assumption, orthogonal modularization, business-rule hypothesis &amp; format cleaning; matches proposals by knowledge-base scale (small KB → prompt injection / large KB → RAG retrieval); cross-model verification suppresses pattern collapse; complex designs decomposed into small generate-verify nodes to prevent error accumulation."><b>设计方案系统：</b>需求驱动的设计文档生成工作流：多轮对话引导需求粒度由粗至中，经最小系统假设、正交模块化、业务规则假设与格式清洗，按知识库规模分级匹配方案（小库 Prompt 注入 / 大库 RAG 检索），跨模型交叉校验抑制模式坍塌；复杂设计拆分为小节点逐一「生成-校验」，避免误差累积。</span></li>
+          <li><span data-zh="规则校验系统：工具与大模型协同的规则校验：规则细化量化后工具初检、分组 LLM 复查；量化计算交由程序化预检、预检代码注入 Prompt 提升鲁棒性；中间格式转换（参数→JSON、连接关系→Mermaid）化解两万行级文件输入的正确率与超时风险；辐射式影响分析实现增量式重检。" data-en="Rule Verification System: Tool-LLM collaborative rule verification — rules refined &amp; quantified, tools pre-check, grouped LLM review; quantitative computation via programmatic pre-check with pre-check code injected into prompts for robustness; intermediate format conversion (params→JSON, connections→Mermaid) resolves correctness &amp; timeout risks for 20k-line file inputs; radiating impact analysis enables incremental re-verification."><b>规则校验系统：</b>工具与大模型协同的规则校验：规则细化量化后工具初检、分组 LLM 复查；量化计算交由程序化预检、预检代码注入 Prompt 提升鲁棒性；中间格式转换（参数→JSON、连接关系→Mermaid）化解两万行级文件输入的正确率与超时风险；辐射式影响分析实现增量式重检。</span></li>
         </ul>
       </div>
       <div class="tl-item reveal">
         <div class="tl-date">2025.02 — 2025.08</div>
-        <h3 class="tl-role">科研助理</h3>
-        <div class="tl-org">香港都会大学 · 科技学院</div>
+        <h3 class="tl-role" data-zh="科研助理" data-en="Research Assistant">科研助理</h3>
+        <div class="tl-org" data-zh="香港都会大学 · 科技学院" data-en="Hong Kong Metropolitan University · School of Science and Technology">香港都会大学 · 科技学院</div>
         <ul class="tl-points">
-          <li><b>AI4S 虚拟筛选：</b>设计 Target-specific 深度学习模型，102 种蛋白靶点药物分子活性预测准确率超 99%（DUD-E SOTA）。</li>
-          <li><b>可解释性：</b>设计双层级评分函数，量化官能团贡献，定位靶点结合关键基团。</li>
-          <li><b>多智能体教学仿真：</b>基于 LangGraph 构建多智能体仿真框架：设计 IQ 调制的学习者状态转移模型与 ADHD 注意力干扰模型（11 类课堂干扰事件、按模态加权量化）；构建「掌握度 × Bloom 认知层级 × 置信度」三维结构化 JSON 知识库，以滑动窗口压缩驱动每 3 轮对话的知识更新，覆盖个体与群体（一对多、资源受限）学习者场景。</li>
+          <li><span data-zh="AI4S 虚拟筛选：设计 Target-specific 深度学习模型，102 种蛋白靶点药物分子活性预测准确率超 99%（DUD-E SOTA）。" data-en="AI4S Virtual Screening: Designed target-specific DL models; drug molecule activity prediction accuracy >99% across 102 protein targets (DUD-E SOTA)."><b>AI4S 虚拟筛选：</b>设计 Target-specific 深度学习模型，102 种蛋白靶点药物分子活性预测准确率超 99%（DUD-E SOTA）。</span></li>
+          <li><span data-zh="可解释性：设计双层级评分函数，量化官能团贡献，定位靶点结合关键基团。" data-en="Interpretability: Designed dual-level scoring function, quantified functional-group contributions, identified key binding groups."><b>可解释性：</b>设计双层级评分函数，量化官能团贡献，定位靶点结合关键基团。</span></li>
+          <li><span data-zh="多智能体教学仿真：基于 LangGraph 构建多智能体仿真框架：设计 IQ 调制的学习者状态转移模型与 ADHD 注意力干扰模型（11 类课堂干扰事件、按模态加权量化）；构建「掌握度 × Bloom 认知层级 × 置信度」三维结构化 JSON 知识库，以滑动窗口压缩驱动每 3 轮对话的知识更新，覆盖个体与群体（一对多、资源受限）学习者场景。" data-en="Multi-Agent Teaching Simulation: Built LangGraph-based multi-agent simulation framework — IQ-modulated learner state transitions + ADHD attention interference model (11 classroom event types, modality-weighted quantification); 3D structured JSON knowledge base (Mastery × Bloom × Confidence), sliding-window compression drives knowledge update every 3 dialogue turns, covering individual &amp; group (one-to-many, resource-limited) learner scenarios."><b>多智能体教学仿真：</b>基于 LangGraph 构建多智能体仿真框架：设计 IQ 调制的学习者状态转移模型与 ADHD 注意力干扰模型（11 类课堂干扰事件、按模态加权量化）；构建「掌握度 × Bloom 认知层级 × 置信度」三维结构化 JSON 知识库，以滑动窗口压缩驱动每 3 轮对话的知识更新，覆盖个体与群体（一对多、资源受限）学习者场景。</span></li>
         </ul>
       </div>
       <div class="tl-item reveal">
         <div class="tl-date">2024.03 — 2024.08</div>
-        <h3 class="tl-role">语音算法实习生</h3>
-        <div class="tl-org">网易有道 · 人工智能产品部</div>
+        <h3 class="tl-role" data-zh="语音算法实习生" data-en="Voice Algorithm Intern">语音算法实习生</h3>
+        <div class="tl-org" data-zh="网易有道 · 人工智能产品部" data-en="NetEase Youdao · AI Product Division">网易有道 · 人工智能产品部</div>
         <ul class="tl-points">
-          <li><b>TTS：</b>微调 GPTSoVits 合成多角色英文音色，音色自然度主观提升 50%，数据流程效率提升 2 倍。</li>
-          <li><b>NLP / LLM：</b>BERT 系列微调文本分类准确率 99%；微调 Qwen-72B 生成 manim 解题动画代码（准确率 70%），Streamlit 网页化落地。</li>
+          <li><span data-zh="TTS：微调 GPTSoVits 合成多角色英文音色，音色自然度主观提升 50%，数据流程效率提升 2 倍。" data-en="TTS: Fine-tuned GPTSoVits for multi-role English voice synthesis; subjective voice naturalness improved 50%, data pipeline efficiency 2×."><b>TTS：</b>微调 GPTSoVits 合成多角色英文音色，音色自然度主观提升 50%，数据流程效率提升 2 倍。</span></li>
+          <li><span data-zh="NLP / LLM：BERT 系列微调文本分类准确率 99%；微调 Qwen-72B 生成 manim 解题动画代码（准确率 70%），Streamlit 网页化落地。" data-en="NLP / LLM: Fine-tuned BERT-series for text classification (99% accuracy); fine-tuned Qwen-72B to generate manim solution animation code (70% accuracy), deployed via Streamlit."><b>NLP / LLM：</b>BERT 系列微调文本分类准确率 99%；微调 Qwen-72B 生成 manim 解题动画代码（准确率 70%），Streamlit 网页化落地。</span></li>
         </ul>
       </div>
     </div>
@@ -482,15 +501,15 @@ footer .mono { font-family: var(--mono); }
 
   <!-- ── Demo ── -->
   <section id="demo">
-    <div class="sec-head"><span class="sec-index">04</span><h2 class="sec-title">代表项目 · MolScout</h2><span class="sec-rule"></span></div>
+    <div class="sec-head"><span class="sec-index">04</span><h2 class="sec-title" data-zh="代表项目" data-en="Featured Projects">代表项目</h2><span class="sec-rule"></span></div>
     <div class="demo-card reveal">
       <div class="demo-eyebrow">Drug Discovery Agent · RLVR</div>
-      <h3 class="demo-title">MolScout —— 基于可验证奖励的分子优化智能体</h3>
+      <h3 class="demo-title" data-zh="MolScout —— 基于可验证奖励的分子优化智能体" data-en="MolScout — Verifiable-Reward-Driven Molecular Optimization Agent">MolScout —— 基于可验证奖励的分子优化智能体</h3>
       <p class="demo-desc">
-        输入靶点参考分子与自然语言优化目标，智能体自动提取靶点特异性约束并生成可执行验证程序
+        <span data-zh="输入靶点参考分子与自然语言优化目标，智能体自动提取靶点特异性约束并生成可执行验证程序（RDKit 规则 + DL-FSG / MambaDTI 活性预测内核），以 GRPO 可验证奖励驱动分子优化：每个候选必须逐项通过客观程序验证，从机制上避免 reward hacking，全程产出可审计的编辑推理链与事实性轨迹分析，打通「筛选 → 优化 → 再验证」闭环。" data-en="Given a target reference molecule and natural-language optimization goal, the agent automatically extracts target-specific constraints and generates executable verification programs (RDKit rules + DL-FSG/MambaDTI activity prediction kernels), driving molecular optimization via GRPO verifiable rewards: each candidate must pass objective program verification item by item, mechanistically avoiding reward hacking, producing auditable edit reasoning chains and factual trajectory analysis throughout, closing the screen → optimize → re-verify loop.">输入靶点参考分子与自然语言优化目标，智能体自动提取靶点特异性约束并生成可执行验证程序
         （RDKit 规则 + DL-FSG / MambaDTI 活性预测内核），以 GRPO 可验证奖励驱动分子优化：
         每个候选必须逐项通过客观程序验证，从机制上避免 reward hacking，
-        全程产出可审计的编辑推理链与事实性轨迹分析，打通「筛选 → 优化 → 再验证」闭环。
+        全程产出可审计的编辑推理链与事实性轨迹分析，打通「筛选 → 优化 → 再验证」闭环。</span>
       </p>
       <div class="demo-flow">
         <span class="flow-node">parse_goal</span><span class="flow-arrow">→</span>
@@ -503,38 +522,99 @@ footer .mono { font-family: var(--mono); }
       <div class="demo-gallery">
         <figure class="demo-fig">
           <img src="assets/dtff-architecture.png" alt="DTFF 模型架构：SMILES 与 3D 网格双表示，GSSM 与交叉注意力两步融合" loading="lazy">
-          <figcaption><b>Architecture</b>DTFF 预测内核：SMILES + 3D 网格双表示，GSSM（Mamba）+ 交叉注意力两步融合</figcaption>
+          <figcaption><b>Architecture</b><span data-zh="DTFF 预测内核：SMILES + 3D 网格双表示，GSSM（Mamba）+ 交叉注意力两步融合" data-en="DTFF prediction kernel: SMILES + 3D grid dual representation, GSSM (Mamba) + cross-attention two-step fusion">DTFF 预测内核：SMILES + 3D 网格双表示，GSSM（Mamba）+ 交叉注意力两步融合</span></figcaption>
         </figure>
         <figure class="demo-fig">
           <img src="assets/dl-fsg-dud-e-auc-aupr.png" alt="DL-FSG 在 DUD-E 102 个靶点上的 AUC/AUPR 与基线模型对比" loading="lazy">
-          <figcaption><b>Results · ICBBB 2026</b>DUD-E 102 靶点 AUC/AUPR 全面领先基线（紫线为本模型）</figcaption>
+          <figcaption><b>Results · ICBBB 2026</b><span data-zh="DUD-E 102 靶点 AUC/AUPR 全面领先基线（紫线为本模型）" data-en="DUD-E 102 targets AUC/AUPR outperform all baselines (purple = our model)">DUD-E 102 靶点 AUC/AUPR 全面领先基线（紫线为本模型）</span></figcaption>
         </figure>
         <figure class="demo-fig">
           <img src="assets/egfr-functional-groups.jpg" alt="评分函数高亮 EGFR 靶向分子的关键官能团" loading="lazy">
-          <figcaption><b>Interpretability · ESWA 在审</b>评分函数高亮 EGFR 靶向分子关键官能团，结论可溯源</figcaption>
+          <figcaption><b>Interpretability · ESWA <span data-zh="在审" data-en="Under Review">在审</span></b><span data-zh="评分函数高亮 EGFR 靶向分子关键官能团，结论可溯源" data-en="Scoring function highlights key functional groups of EGFR-targeting molecules; conclusions are traceable">评分函数高亮 EGFR 靶向分子关键官能团，结论可溯源</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="demo-card reveal">
+      <div class="demo-eyebrow">Multi-Agent Simulation · ICMLC 2026</div>
+      <h3 class="demo-title" data-zh="ADHD 学习者仿真 —— LangGraph 多智能体教学评估框架" data-en="ADHD Learner Simulation — LangGraph Multi-Agent Teaching Evaluation Framework">ADHD 学习者仿真 —— LangGraph 多智能体教学评估框架</h3>
+      <p class="demo-desc">
+        <span data-zh="面向特殊教育需求的 AI 助教评估：基于 LangGraph 构建多智能体教学仿真，以 IQ 调制学习者状态转移（掌握 / 困惑 / 陌生），ADHD 注意力干扰模型将 11 类课堂干扰事件按模态加权量化、经认知负荷折减后分级；「掌握度 × Bloom 认知层级 × 置信度」三维 JSON 知识库，以滑动窗口压缩驱动每 3 轮对话的增量更新。框架把数周真人教学实验压缩至约 3 小时（成本约 $30 vs $3,333+），复现出「注意力约束压倒智力容量」的真实学习规律。" data-en="AI teaching-assistant evaluation for special education: LangGraph-based multi-agent teaching simulation with IQ-modulated learner state transitions (mastered / confused / unfamiliar), ADHD attention interference model quantifying 11 classroom disruption events by modality-weighted scoring with cognitive-load attenuation; 3D JSON knowledge base (Mastery × Bloom × Confidence), sliding-window compression drives incremental updates every 3 dialogue turns. The framework compresses weeks of real teaching experiments into ~3 hours (~$30 vs $3,333+), reproducing the real learning pattern where attention constraints override intellectual capacity.">面向特殊教育需求的 AI 助教评估：基于 LangGraph 构建多智能体教学仿真，
+        以 IQ 调制学习者状态转移（掌握 / 困惑 / 陌生），ADHD 注意力干扰模型将 11 类课堂干扰事件按模态加权量化、
+        经认知负荷折减后分级；「掌握度 × Bloom 认知层级 × 置信度」三维 JSON 知识库，
+        以滑动窗口压缩驱动每 3 轮对话的增量更新。框架把数周真人教学实验压缩至约 3 小时（成本约 $30 vs $3,333+），复现出「注意力约束压倒智力容量」的真实学习规律。</span>
+      </p>
+      <div class="demo-flow">
+        <span class="flow-node">teach_query</span><span class="flow-arrow">→</span>
+        <span class="flow-node">status_eval</span><span class="flow-arrow">→</span>
+        <span class="flow-node">attention_gate</span><span class="flow-arrow">→</span>
+        <span class="flow-node">response_gen</span><span class="flow-arrow">→</span>
+        <span class="flow-node">kb_update_3epoch</span><span class="flow-arrow">→</span>
+        <span class="flow-node">accuracy_metrics</span>
+      </div>
+      <div class="demo-gallery">
+        <figure class="demo-fig">
+          <img src="assets/adhd-student-model.png" alt="ADHD 学习者模型：环境干扰按模态加权，经 ADHD 等级与随机采样决定专注或分心应答分支" loading="lazy">
+          <figcaption><b>ADHD Learner Model</b><span data-zh="环境干扰 × ADHD 等级决定 Distracted / Focused 应答分支，知识库每 3 轮整合更新" data-en="Environmental disruption × ADHD level determines Distracted / Focused response branch; KB integrated every 3 turns">环境干扰 × ADHD 等级决定 Distracted / Focused 应答分支，知识库每 3 轮整合更新</span></figcaption>
+        </figure>
+        <figure class="demo-fig">
+          <img src="assets/adhd-group-simulation.png" alt="群体仿真配置：四种 ADHD 程度班级的多个一对一组合，以及单导师面对 200 名学生的一对多资源受限配置" loading="lazy">
+          <figcaption><b>Group Simulation</b><span data-zh="多个一对一（四级 ADHD 班级）+ 一对多（200 学生、资源受限）两类课堂配置" data-en="Multiple one-on-one (4 ADHD severity levels) + one-to-many (200 students, resource-limited) classroom configurations">多个一对一（四级 ADHD 班级）+ 一对多（200 学生、资源受限）两类课堂配置</span></figcaption>
+        </figure>
+        <figure class="demo-fig">
+          <img src="assets/adhd-results-histogram.png" alt="一对一教学 15 轮后准确率分布：神经典型组均值 82.5%，随 ADHD 程度递降至 48.4%" loading="lazy">
+          <figcaption><b>Results · ICMLC 2026</b><span data-zh="100 对导师-学习者 15 轮对话：均值 82.5%→48.4% 随 ADHD 程度递减，IQ 差距由 34.1% 收窄至 17.0%" data-en="100 tutor-learner pairs, 15-turn dialogues: mean 82.5%→48.4% decreasing with ADHD severity; IQ gap narrows from 34.1% to 17.0%">100 对导师-学习者 15 轮对话：均值 82.5%→48.4% 随 ADHD 程度递减，IQ 差距由 34.1% 收窄至 17.0%</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="demo-card reveal">
+      <div class="demo-eyebrow">Urban AI · Computer Vision</div>
+      <h3 class="demo-title" data-zh="UrbanVision —— 基于计算机视觉的街景感知与城市环境质量评估" data-en="UrbanVision — Street-Level Perception &amp; Urban Environmental Quality Assessment via Computer Vision">UrbanVision —— 基于计算机视觉的街景感知与城市环境质量评估</h3>
+      <p class="demo-desc">
+        <span data-zh="面向城市科学与 AI 交叉的街景分析管线：输入退化街景图像，经图像修复/增强（复用 TRDM / SegPainter / ShiftFlow 等生成模型）→ 场景语义分割（Cityscapes 19 类）→ 视觉元素统计 → 四维城市感知评分（安全 / 活力 / 美观 / 绿化），输出逐街段的结构化 JSON 报告。Mock 模式零依赖一键运行，真实模式可接入扩散模型修复内核与 DeepLabV3+ 分割器。" data-en="Street-level analysis pipeline for urban science × AI: input degraded street images, pipeline through image repair/enhancement (reusing TRDM / SegPainter / ShiftFlow generative models) → scene semantic segmentation (Cityscapes 19 classes) → visual element statistics → 4-dimension urban perception scoring (safe / lively / beautiful / green), outputting per-segment structured JSON reports. Mock mode runs with zero dependencies; real mode can plug in diffusion-model repair kernels and DeepLabV3+ segmenter.">面向城市科学与 AI 交叉的街景分析管线：输入退化街景图像，经图像修复/增强（复用 TRDM / SegPainter / ShiftFlow 等生成模型）
+        → 场景语义分割（Cityscapes 19 类）→ 视觉元素统计 → 四维城市感知评分（安全 / 活力 / 美观 / 绿化），
+        输出逐街段的结构化 JSON 报告。Mock 模式零依赖一键运行，真实模式可接入扩散模型修复内核与 DeepLabV3+ 分割器。</span>
+      </p>
+      <div class="demo-flow">
+        <span class="flow-node">parse_input</span><span class="flow-arrow">→</span>
+        <span class="flow-node">repair_image</span><span class="flow-arrow">→</span>
+        <span class="flow-node">segment_scene</span><span class="flow-arrow">→</span>
+        <span class="flow-node">score_perception</span><span class="flow-arrow">→</span>
+        <span class="flow-node">confidence_gate</span><span class="flow-arrow">→</span>
+        <span class="flow-node">report</span>
+      </div>
+      <div class="demo-gallery">
+        <figure class="demo-fig">
+          <img src="assets/urbanvision-paris-masked.png" alt="巴黎街景退化图像：部分像素被遮挡" loading="lazy">
+          <figcaption><b>Input · Degraded</b><span data-zh="巴黎街景退化输入：部分区域被遮挡/损坏，模拟真实采集退化" data-en="Paris street-level degraded input: partial regions occluded/corrupted, simulating real-world acquisition degradation">巴黎街景退化输入：部分区域被遮挡/损坏，模拟真实采集退化</span></figcaption>
+        </figure>
+        <figure class="demo-fig">
+          <img src="assets/urbanvision-paris-repaired.png" alt="修复后巴黎街景图像" loading="lazy">
+          <figcaption><b>Repaired · ShiftFlow</b><span data-zh="ShiftFlow 修复结果：先验分布补全网络自适应重建缺失内容" data-en="ShiftFlow repair result: prior distribution complement network adaptively reconstructs missing content">ShiftFlow 修复结果：先验分布补全网络自适应重建缺失内容</span></figcaption>
+        </figure>
+        <figure class="demo-fig">
+          <img src="assets/urbanvision-segpainter-arch.png" alt="SegPainter 架构：语义引导状态空间模型" loading="lazy">
+          <figcaption><b>Architecture · SegPainter</b><span data-zh="语义引导状态空间模型（SG-SSM）+ 三向扫描机制，SAM 分割图驱动用户可控修复" data-en="Semantic-Guided SSM (SG-SSM) + Tri-Scan Inspection, SAM segmentation-driven user-controllable inpainting">语义引导状态空间模型（SG-SSM）+ 三向扫描机制，SAM 分割图驱动用户可控修复</span></figcaption>
         </figure>
       </div>
     </div>
   </section>
-
-  <!-- ── Awards ── -->
   <section id="awards">
-    <div class="sec-head"><span class="sec-index">05</span><h2 class="sec-title">荣誉奖项</h2><span class="sec-rule"></span></div>
+    <div class="sec-head"><span class="sec-index">05</span><h2 class="sec-title" data-zh="荣誉奖项" data-en="Honors & Awards">荣誉奖项</h2><span class="sec-rule"></span></div>
     <div class="award-grid">
-      <div class="award-item reveal"><span>授权发明专利 · 基于深度学习的大缺失率图像修复方法</span><span class="yr">2023.10</span></div>
-      <div class="award-item reveal"><span>京津冀数学与统计学研究生学术论坛 · 二等奖</span><span class="yr">2023.07</span></div>
-      <div class="award-item reveal"><span>全国应用统计专业学位研究生案例大赛 · 三等奖</span><span class="yr">2022.10</span></div>
-      <div class="award-item reveal"><span>国家励志奖学金（三次）</span><span class="yr">2018—2020</span></div>
-      <div class="award-item reveal"><span>蓝桥杯广东赛区 C/C++ 程序设计 · 三等奖（两届）</span><span class="yr">2018—2019</span></div>
-      <div class="award-item reveal"><span>广东海洋大学优秀学生一等奖学金（两次）· 三好学生</span><span class="yr">2018—2020</span></div>
+      <div class="award-item reveal"><span data-zh="授权发明专利 · 基于深度学习的大缺失率图像修复方法" data-en="Granted Patent · Deep Learning-Based Large-Mask Image Inpainting Method">授权发明专利 · 基于深度学习的大缺失率图像修复方法</span><span class="yr">2023.10</span></div>
+      <div class="award-item reveal"><span data-zh="京津冀数学与统计学研究生学术论坛 · 二等奖" data-en="Beijing-Tianjin-Hebei Math &amp; Statistics Graduate Forum · 2nd Prize">京津冀数学与统计学研究生学术论坛 · 二等奖</span><span class="yr">2023.07</span></div>
+      <div class="award-item reveal"><span data-zh="全国应用统计专业学位研究生案例大赛 · 三等奖" data-en="National Applied Statistics Case Competition · 3rd Prize">全国应用统计专业学位研究生案例大赛 · 三等奖</span><span class="yr">2022.10</span></div>
+      <div class="award-item reveal"><span data-zh="国家励志奖学金（三次）" data-en="National Endeavor Scholarship (×3)">国家励志奖学金（三次）</span><span class="yr">2018—2020</span></div>
+      <div class="award-item reveal"><span data-zh="蓝桥杯广东赛区 C/C++ 程序设计 · 三等奖（两届）" data-en="Lanqiao Cup Guangdong C/C++ Programming · 3rd Prize (×2)">蓝桥杯广东赛区 C/C++ 程序设计 · 三等奖（两届）</span><span class="yr">2018—2019</span></div>
+      <div class="award-item reveal"><span data-zh="广东海洋大学优秀学生一等奖学金（两次）· 三好学生" data-en="GDOU Merit Student 1st-Class Scholarship (×2) · Merit Student">广东海洋大学优秀学生一等奖学金（两次）· 三好学生</span><span class="yr">2018—2020</span></div>
     </div>
   </section>
 
   <!-- ── Contact ── -->
   <section id="contact">
     <div class="contact-wrap reveal">
-      <h2 class="contact-title">期待一次关于 AI for Science 的对话</h2>
-      <p class="contact-sub">无论是药物发现智能体、多模态科学文献理解，还是任何"值得认真做成的一件事"——欢迎来信交流。</p>
+      <h2 class="contact-title" data-zh="期待一次关于 AI for Science 的对话" data-en="Let's Start a Conversation on AI for Science">期待一次关于 AI for Science 的对话</h2>
+      <p class="contact-sub" data-zh="无论是药物发现智能体、多模态科学文献理解，还是任何"值得认真做成的一件事"——欢迎来信交流。" data-en="Whether it's drug discovery agents, multimodal scientific literature understanding, or anything worth doing well — I'd love to hear from you.">无论是药物发现智能体、多模态科学文献理解，还是任何"值得认真做成的一件事"——欢迎来信交流。</p>
       <div class="hero-actions" style="justify-content:center">
         <a class="btn btn-primary" href="mailto:kerongji999@foxmail.com">kerongji999@foxmail.com</a>
       </div>
@@ -543,7 +623,7 @@ footer .mono { font-family: var(--mono); }
 </main>
 
 <footer>
-  <div>柯熔基 · 华北电力大学 人工智能博士生</div>
+  <div><span data-zh="柯熔基 · 华北电力大学 人工智能博士生" data-en="Rongji Ke · PhD Candidate in AI, North China Electric Power University">柯熔基 · 华北电力大学 人工智能博士生</span></div>
 </footer>
 
 <script>
@@ -602,6 +682,33 @@ function onScroll() {
 }
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
+
+// ── i18n toggle ──
+(function() {
+  var KEY = 'lang_pref';
+  var html = document.documentElement;
+  var toggle = document.getElementById('langToggle');
+
+  function setLang(lang) {
+    html.lang = (lang === 'en') ? 'en' : 'zh-CN';
+    localStorage.setItem(KEY, lang);
+    document.querySelectorAll('[data-zh][data-en]').forEach(function(el) {
+      var text = el.getAttribute('data-' + lang);
+      if (text) el.textContent = text;
+    });
+    document.title = (lang === 'en')
+      ? 'Rongji Ke — AI for Science · Drug Discovery · Multi-Agent Systems'
+      : '柯熔基 Ke Rongji — AI for Science · 药物发现 · 多智能体系统';
+  }
+
+  var stored = localStorage.getItem(KEY);
+  if (stored) setLang(stored);
+
+  toggle.addEventListener('click', function() {
+    var next = (html.lang === 'en') ? 'zh' : 'en';
+    setLang(next);
+  });
+})();
 </script>
 </body>
 </html>
