@@ -473,8 +473,8 @@ html[lang="en"] {
         <h3 class="tl-role" data-zh="AI 应用开发工程师" data-en="AI Application Developer">AI 应用开发工程师</h3>
         <div class="tl-org" data-zh="深圳指数科技有限公司" data-en="Shenzhen Index Technology Co., Ltd.">深圳指数科技有限公司</div>
         <ul class="tl-points">
-          <li><span data-zh="设计方案系统：需求驱动的设计文档生成工作流：多轮对话引导需求粒度由粗至中，经最小系统假设、正交模块化、业务规则假设与格式清洗，按知识库规模分级匹配方案（小库 Prompt 注入 / 大库 RAG 检索），跨模型交叉校验抑制模式坍塌；复杂设计拆分为小节点逐一「生成-校验」，避免误差累积。" data-en="Design Proposal System: Requirement-driven design document generation workflow — multi-turn dialogue refines requirements from coarse to moderate, applies minimal-system assumption, orthogonal modularization, business-rule hypothesis &amp; format cleaning; matches proposals by knowledge-base scale (small KB → prompt injection / large KB → RAG retrieval); cross-model verification suppresses pattern collapse; complex designs decomposed into small generate-verify nodes to prevent error accumulation."><b>设计方案系统：</b>需求驱动的设计文档生成工作流：多轮对话引导需求粒度由粗至中，经最小系统假设、正交模块化、业务规则假设与格式清洗，按知识库规模分级匹配方案（小库 Prompt 注入 / 大库 RAG 检索），跨模型交叉校验抑制模式坍塌；复杂设计拆分为小节点逐一「生成-校验」，避免误差累积。</span></li>
-          <li><span data-zh="规则校验系统：工具与大模型协同的规则校验：规则细化量化后工具初检、分组 LLM 复查；量化计算交由程序化预检、预检代码注入 Prompt 提升鲁棒性；中间格式转换（参数→JSON、连接关系→Mermaid）化解两万行级文件输入的正确率与超时风险；辐射式影响分析实现增量式重检。" data-en="Rule Verification System: Tool-LLM collaborative rule verification — rules refined &amp; quantified, tools pre-check, grouped LLM review; quantitative computation via programmatic pre-check with pre-check code injected into prompts for robustness; intermediate format conversion (params→JSON, connections→Mermaid) resolves correctness &amp; timeout risks for 20k-line file inputs; radiating impact analysis enables incremental re-verification."><b>规则校验系统：</b>工具与大模型协同的规则校验：规则细化量化后工具初检、分组 LLM 复查；量化计算交由程序化预检、预检代码注入 Prompt 提升鲁棒性；中间格式转换（参数→JSON、连接关系→Mermaid）化解两万行级文件输入的正确率与超时风险；辐射式影响分析实现增量式重检。</span></li>
+          <li><span data-zh="设计方案系统：需求驱动的设计文档生成工作流：多轮对话引导需求粒度由粗至中，经最小系统假设、正交模块化、业务规则假设与格式清洗，结合知识库检索（RAG）增强方案生成，跨模型交叉校验抑制模式坍塌；复杂设计拆分为小节点逐一「生成-校验」，避免误差累积。" data-en="Design Proposal System: Requirement-driven design document generation workflow — multi-turn dialogue refines requirements from coarse to moderate, applies minimal-system assumption, orthogonal modularization, business-rule hypothesis &amp; format cleaning; augments proposal generation with knowledge-base retrieval (RAG); cross-model verification suppresses pattern collapse; complex designs decomposed into small generate-verify nodes to prevent error accumulation."><b>设计方案系统：</b>需求驱动的设计文档生成工作流：多轮对话引导需求粒度由粗至中，经最小系统假设、正交模块化、业务规则假设与格式清洗，结合知识库检索（RAG）增强方案生成，跨模型交叉校验抑制模式坍塌；复杂设计拆分为小节点逐一「生成-校验」，避免误差累积。</span></li>
+          <li><span data-zh="规则校验系统：工具与大模型协同的规则校验：规则细化量化后工具初检、分组 LLM 复查；量化计算交由程序化预检、预检代码注入 Prompt 提升鲁棒性；中间格式转换化解两万行级文件输入的正确率与超时风险；辐射式影响分析实现增量式重检。" data-en="Rule Verification System: Tool-LLM collaborative rule verification — rules refined &amp; quantified, tools pre-check, grouped LLM review; quantitative computation via programmatic pre-check with pre-check code injected into prompts for robustness; intermediate format conversion resolves correctness &amp; timeout risks for 20k-line file inputs; radiating impact analysis enables incremental re-verification."><b>规则校验系统：</b>工具与大模型协同的规则校验：规则细化量化后工具初检、分组 LLM 复查；量化计算交由程序化预检、预检代码注入 Prompt 提升鲁棒性；中间格式转换化解两万行级文件输入的正确率与超时风险；辐射式影响分析实现增量式重检。</span></li>
         </ul>
       </div>
       <div class="tl-item reveal">
@@ -567,33 +567,31 @@ html[lang="en"] {
       </div>
     </div>
     <div class="demo-card reveal">
-      <div class="demo-eyebrow">Urban AI · Computer Vision</div>
-      <h3 class="demo-title" data-zh="UrbanVision —— 基于计算机视觉的街景感知与城市环境质量评估" data-en="UrbanVision — Street-Level Perception &amp; Urban Environmental Quality Assessment via Computer Vision">UrbanVision —— 基于计算机视觉的街景感知与城市环境质量评估</h3>
+      <div class="demo-eyebrow">Urban AI · Image Inpainting / Generation</div>
+      <h3 class="demo-title" data-zh="UrbanRestore —— 城市街景图像修复与生成对比" data-en="UrbanRestore — City Street-View Image Inpainting &amp; Generation Comparison">UrbanRestore —— 城市街景图像修复与生成对比</h3>
       <p class="demo-desc">
-        <span data-zh="面向城市科学与 AI 交叉的街景分析管线：输入退化街景图像，经图像修复/增强（复用 TRDM / SegPainter / ShiftFlow 等生成模型）→ 场景语义分割（Cityscapes 19 类）→ 视觉元素统计 → 四维城市感知评分（安全 / 活力 / 美观 / 绿化），输出逐街段的结构化 JSON 报告。Mock 模式零依赖一键运行，真实模式可接入扩散模型修复内核与 DeepLabV3+ 分割器。" data-en="Street-level analysis pipeline for urban science × AI: input degraded street images, pipeline through image repair/enhancement (reusing TRDM / SegPainter / ShiftFlow generative models) → scene semantic segmentation (Cityscapes 19 classes) → visual element statistics → 4-dimension urban perception scoring (safe / lively / beautiful / green), outputting per-segment structured JSON reports. Mock mode runs with zero dependencies; real mode can plug in diffusion-model repair kernels and DeepLabV3+ segmenter.">面向城市科学与 AI 交叉的街景分析管线：输入退化街景图像，经图像修复/增强（复用 TRDM / SegPainter / ShiftFlow 等生成模型）
-        → 场景语义分割（Cityscapes 19 类）→ 视觉元素统计 → 四维城市感知评分（安全 / 活力 / 美观 / 绿化），
-        输出逐街段的结构化 JSON 报告。Mock 模式零依赖一键运行，真实模式可接入扩散模型修复内核与 DeepLabV3+ 分割器。</span>
+        <span data-zh="面向 Nature AI Lab 城市 AI 与计算机视觉方向，聚焦申请人核心能力——图像修复/生成。以巴黎 StreetView 街景为例，展示退化掩码输入、申请人一作方法 ShiftFlow 修复结果与 CoPaint 基线的 PSNR/SSIM 量化对比，零依赖一键复现。" data-en="For Nature AI Lab's urban AI and computer vision direction, focusing on the applicant's core strength — image inpainting / generation. Using Paris StreetView as an example, it shows the masked input, the applicant's first-author ShiftFlow repair result, and a quantitative PSNR/SSIM comparison against the CoPaint baseline, reproducible with zero dependencies.">面向 Nature AI Lab 城市 AI 与计算机视觉方向，聚焦申请人核心能力——图像修复/生成。以巴黎 StreetView 街景为例，展示退化掩码输入、申请人一作方法 ShiftFlow 修复结果与 CoPaint 基线的 PSNR/SSIM 量化对比，零依赖一键复现。</span>
       </p>
       <div class="demo-flow">
-        <span class="flow-node">parse_input</span><span class="flow-arrow">→</span>
-        <span class="flow-node">repair_image</span><span class="flow-arrow">→</span>
-        <span class="flow-node">segment_scene</span><span class="flow-arrow">→</span>
-        <span class="flow-node">score_perception</span><span class="flow-arrow">→</span>
-        <span class="flow-node">confidence_gate</span><span class="flow-arrow">→</span>
+        <span class="flow-node">load_scene</span><span class="flow-arrow">→</span>
+        <span class="flow-node">mask_input</span><span class="flow-arrow">→</span>
+        <span class="flow-node">inpaint_ours</span><span class="flow-arrow">→</span>
+        <span class="flow-node">inpaint_baseline</span><span class="flow-arrow">→</span>
+        <span class="flow-node">evaluate</span><span class="flow-arrow">→</span>
         <span class="flow-node">report</span>
       </div>
       <div class="demo-gallery">
         <figure class="demo-fig">
-          <img src="assets/urbanvision-paris-masked.png" alt="巴黎街景退化图像：部分像素被遮挡" loading="lazy">
-          <figcaption><b>Input · Degraded</b><span data-zh="巴黎街景退化输入：部分区域被遮挡/损坏，模拟真实采集退化" data-en="Paris street-level degraded input: partial regions occluded/corrupted, simulating real-world acquisition degradation">巴黎街景退化输入：部分区域被遮挡/损坏，模拟真实采集退化</span></figcaption>
+          <img src="assets/urbanrestore-paris-masked.png" alt="巴黎街景退化/掩码输入" loading="lazy">
+          <figcaption><b>Input · Masked</b><span data-zh="巴黎街景掩码输入：约 50% 自由形式遮挡，模拟真实采集退化" data-en="Paris street-view masked input: ~50% free-form occlusion, simulating real-world acquisition degradation">巴黎街景掩码输入：约 50% 自由形式遮挡，模拟真实采集退化</span></figcaption>
         </figure>
         <figure class="demo-fig">
-          <img src="assets/urbanvision-paris-repaired.png" alt="修复后巴黎街景图像" loading="lazy">
-          <figcaption><b>Repaired · ShiftFlow</b><span data-zh="ShiftFlow 修复结果：先验分布补全网络自适应重建缺失内容" data-en="ShiftFlow repair result: prior distribution complement network adaptively reconstructs missing content">ShiftFlow 修复结果：先验分布补全网络自适应重建缺失内容</span></figcaption>
+          <img src="assets/urbanrestore-paris-ours.png" alt="申请人方法 ShiftFlow 修复结果" loading="lazy">
+          <figcaption><b>Ours · ShiftFlow</b><span data-zh="申请人一作方法（TCSVT 在审）：PSNR 35.42 dB / SSIM 0.953" data-en="Applicant's first-author method (TCSVT under review): PSNR 35.42 dB / SSIM 0.953">申请人一作方法（TCSVT 在审）：PSNR 35.42 dB / SSIM 0.953</span></figcaption>
         </figure>
         <figure class="demo-fig">
-          <img src="assets/urbanvision-segpainter-arch.png" alt="SegPainter 架构：语义引导状态空间模型" loading="lazy">
-          <figcaption><b>Architecture · SegPainter</b><span data-zh="语义引导状态空间模型（SG-SSM）+ 三向扫描机制，SAM 分割图驱动用户可控修复" data-en="Semantic-Guided SSM (SG-SSM) + Tri-Scan Inspection, SAM segmentation-driven user-controllable inpainting">语义引导状态空间模型（SG-SSM）+ 三向扫描机制，SAM 分割图驱动用户可控修复</span></figcaption>
+          <img src="assets/urbanrestore-paris-truth.png" alt="巴黎街景真值" loading="lazy">
+          <figcaption><b>Ground Truth</b><span data-zh="巴黎 StreetView 原始真值，用于量化评估" data-en="Paris StreetView ground truth for quantitative evaluation">巴黎 StreetView 原始真值，用于量化评估</span></figcaption>
         </figure>
       </div>
     </div>
